@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Required meta tags -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Title with fallback -->
+    <title><%= typeof title !== 'undefined' ? `${title} | Cake Fountain` : 'Cake Fountain' %></title>
+    
+    <!-- Favicon (recommended) -->
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    
+    <!-- Core CSS (order matters) -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/Auth.css">
+    <link rel="stylesheet" href="/css/errors.css">
+    <link rel="stylesheet" href="/css/category.css">
+    <link rel="stylesheet" href="/css/theme.css">
+    
+    <!-- Conditional CSS files -->
+    <% if (typeof css !== 'undefined' && Array.isArray(css)) { %>
+        <% css.forEach(file => { %>
+            <link rel="stylesheet" href="<%= file %>">
+        <% }); %>
+    <% } %>
+    
+    <!-- Preload important resources -->
+    <link rel="preload" href="/javaScript/home.js" as="script">
+    
+    <!-- Deferred JS -->
+    <script defer src="/javaScript/home.js"></script>
+    <script defer src="/javaScript/category.js"></script>
+    <script defer src="/javaScript/theme.js"></script>
+</head>
+<body>

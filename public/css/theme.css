@@ -1,0 +1,380 @@
+:root {
+    --primary-color: #ff6b6b;
+    --secondary-color: #4ecdc4;
+    --text-color: #333;
+    --background-color: #fff;
+    --card-bg: #eeecec;
+    --hero-bg: #eeecec; /* Add this variable for hero background */
+    --hero-text: #333; /* Add this variable for hero text */
+    --hero-gradient-start: #eeecec; /* Add this for gradient start color */
+    --hero-gradient-second: rgba(235, 229, 229, 0.845);
+    --border-color: #ddd;
+    --heading-color: #222;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --hover-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+    --transition: all 0.3s ease;
+}
+
+.dark-theme {
+    --hero-bg: #313030ef; /* Dark theme hero background */
+    --hero-text: #fff; /* Dark theme hero text */
+    --hero-gradient-start: #313030ef; /* Dark theme gradient start */
+    --hero-gradient-second: rgba(33, 32, 32, 0.936);
+    --primary-color: #ff8080;
+    --secondary-color: #66e0d9;
+    --text-color: #e0e0e0;
+    --background-color: #121212;
+    --card-bg: #1e1e1e;
+    --border-color: #333;
+    --heading-color: #fff;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    --hover-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    transition: var(--transition);
+}
+
+
+.category-features li {
+    color: var(--text-color);
+}
+.category-description {
+    font-weight: bold;
+}
+
+.category-section.wedding .category-description {
+    color: #a18cd1;
+  }
+  
+  .category-section.birthday .category-description {
+    color: #ff9a9e;
+  }
+  
+  .category-section.anniversary .category-description {
+    color: #a1c4fd;
+  }
+  
+  .category-section.cupcakes .category-description {
+    color: #84fab0;
+  }
+
+  .hero {
+    padding: 60px 0;
+    background-color: var(--hero-bg); /* Use the variable instead of hardcoded color */
+  }
+  .hero h2 {
+    color: var(--hero-text);
+  }
+  .hero p {
+    color: var(--hero-text);
+  }
+  
+  .hero-container {
+    flex: 1;
+    color: var(--hero-text); /* Use variable for text color */
+  }
+
+  .hero-image-gradient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to right,
+        var(--hero-gradient-start) 0%, /* Use variable for gradient start */
+        var(--hero-gradient-second) 0%,
+        rgba(51, 51, 51, 0) 50%),
+        url('/images/chef1.jpg');
+    background-size: cover;
+    background-position: center right;
+  }
+
+
+ /* Add this to your existing CSS file */
+
+/* Make sure dark theme properly changes card backgrounds */
+.dark-theme .cake-card {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+}
+
+.dark-theme .filters {
+    background-color:#1c1c1c;  
+}
+
+.dark-theme .nav a{
+    color: black;
+}
+
+.dark-theme .cake-description {
+    color: #b0b0b0;
+}
+
+.dark-theme .cake-details h3 {
+    color: var(--accent-color);
+}
+
+.dark-theme .cake-meta {
+    border-bottom: 1px dashed #333;
+}
+
+/* For testimonial cards */
+.dark-theme .testimonial-card {
+    background-color: #040404;
+}
+.dark-theme .testimonials {
+    background-color: #4e4c4c;
+    
+}
+
+.dark-theme .testimonial-text {
+    color: #fffefe;
+}
+
+/* For combo cards */
+.dark-theme .combo-card {
+    background-color: var(--card-bg);
+}
+
+/* For featured cake section */
+.dark-theme .featured-cake {
+    background: linear-gradient(135deg, #1c1c1c, #2a1a20);
+}
+
+.dark-theme .featured-content p {
+    color: var(--text-color);
+}
+
+
+/* Theme Toggle Button */
+.theme-toggle-container {
+    display: flex;
+    justify-content: flex-end;
+    margin-right: 20px;
+}
+
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 30px;
+    padding: 8px 15px;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: var(--shadow);
+}
+
+.theme-toggle:hover {
+    box-shadow: var(--hover-shadow);
+    transform: translateY(-2px);
+}
+
+
+.theme-toggle svg {
+    width: 20px;
+    height: 20px;
+    fill: var(--text-color);
+    margin-right: 8px;
+    transition: var(--transition);
+}
+
+.toggle-text {
+    font-size: 14px;
+    transition: var(--transition);
+}
+.cake-card {
+    background-color: white;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.our-bakers {
+    background-color: var(--card-bg);
+    padding: 40px 20px;
+    border-radius: 8px;
+    margin: 40px 0;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.section-title {
+    font-size: 28px;
+    color: var(--heading-color);
+    margin: 0;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background-color: var(--primary-color);
+}
+
+.intro-text {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    max-width: 800px;
+    color: var(--text-color);
+}
+
+.bakers-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.baker-card {
+    flex: 1;
+    min-width: 280px;
+    max-width: 350px;
+    background-color: var(--background-color);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    cursor: pointer;
+    position: relative;
+}
+
+.baker-card:hover, .baker-card.active {
+    transform: translateY(-5px);
+    box-shadow: var(--hover-shadow);
+}
+
+.baker-image {
+    height: 200px;
+    overflow: hidden;
+}
+
+.baker-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.baker-card:hover .baker-image img {
+    transform: scale(1.05);
+}
+
+.baker-info {
+    padding: 20px;
+    text-align: center;
+}
+
+.baker-info h3 {
+    margin: 0 0 5px 0;
+    color: var(--heading-color);
+    font-size: 20px;
+}
+
+.baker-title {
+    color: var(--primary-color);
+    font-size: 14px;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.baker-description {
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.baker-quote {
+    text-align: center;
+    margin-top: 30px;
+    font-style: italic;
+    color: var(--text-color);
+    position: relative;
+    padding: 0 40px;
+}
+
+.baker-quote::before, .baker-quote::after {
+    content: '"';
+    position: absolute;
+    font-size: 40px;
+    color: var(--primary-color);
+    opacity: 0.5;
+}
+
+.baker-quote::before {
+    left: 0;
+    top: -10px;
+}
+
+.baker-quote::after {
+    right: 0;
+    bottom: -30px;
+}
+
+.baker-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background-color: var(--primary-color);
+    transform: scaleX(0);
+    transition: var(--transition);
+    transform-origin: left;
+}
+
+.baker-card:hover::after, .baker-card.active::after {
+    transform: scaleX(1);
+}
+
+/* Each baker card gets a unique accent color */
+.baker-card:nth-child(1)::after {
+    background-color: #ff6b6b;
+}
+
+.baker-card:nth-child(2)::after {
+    background-color: #4ecdc4;
+}
+
+.baker-card:nth-child(3)::after {
+    background-color: #ffbe76;
+}
+
+/* Media Queries */
+@media (max-width: 768px) {
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .theme-toggle-container {
+        margin-right: 0;
+        align-self: flex-end;
+    }
+    
+    .baker-card {
+        min-width: 100%;
+    }
+}
+

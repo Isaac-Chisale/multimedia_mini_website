@@ -1,0 +1,209 @@
+<%- include('partials/header') %>
+<main>
+
+    <header>
+        <div class="logo">Cake Fountain</div>
+        <p>Delicious cakes for every occasion and celebration!</p>
+    </header>
+    
+    <nav>
+        <a href="/">Home</a>
+        <a href="/browse" class="active">Browse Cakes</a>
+        <a href="/wedding">Wedding Cakes</a>
+        <a href="/birthday">Birthday Cakes</a>
+        <a href="/anniversary">Anniversary Cakes</a>
+        <a href="/cupcakes">Cupcakes</a>
+        <a href="/contact">Contact</a>
+    </nav>
+    
+    <div class="container">
+        <h1 class="page-title">Browse Our Cake Collection</h1>
+        <p class="page-subtitle">Explore our delicious selection of cakes for every occasion</p>
+        
+        <!-- Featured Category Section -->
+        <section class="featured-cake">
+            <div class="featured-image" style="background-image: url('/api/placeholder/400/320');"></div>
+            <div class="featured-content">
+                <h2>May's Spotlight: Wedding Season</h2>
+                <p>Celebrate love with our exquisite wedding cake collection. From classic white tiers to modern designs, our wedding cakes are crafted to make your special day unforgettable.</p>
+                <button class="order-btn" onclick="window.location.href='/wedding'">Explore Wedding Cakes</button>
+            </div>
+        </section>
+        
+        <div class="filters">
+            <div class="filter-group">
+                <label for="occasion">Occasion:</label>
+                <select id="occasion">
+                    <option value="">All Occasions</option>
+                    <option value="wedding">Wedding</option>
+                    <option value="birthday">Birthday</option>
+                    <option value="anniversary">Anniversary</option>
+                    <option value="graduation">Graduation</option>
+                    <option value="baby">Baby Shower</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="price">Price Range:</label>
+                <select id="price">
+                    <option value="">All Prices</option>
+                    <option value="under50">Under $50</option>
+                    <option value="50to150">$50 - $150</option>
+                    <option value="150to300">$150 - $300</option>
+                    <option value="over300">Over $300</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="search">Search:</label>
+                <input type="text" id="search" placeholder="Search cake categories...">
+            </div>
+        </div>
+        
+        <div class="cakes-grid" id="categoriesGrid">
+            <!-- Cake Categories -->
+            <div class="cake-card">
+                <div class="ribbon ribbon-top-right"><span>POPULAR</span></div>
+                <div class="cake-image" style="background-image: url('/api/placeholder/400/320');"></div>
+                <div class="cake-details">
+                    <h3>Wedding Cakes</h3>
+                    <p class="cake-description">Elegant multi-tiered cakes perfect for your special day. Choose from classic designs to modern masterpieces.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">From $240</span>
+                    </div>
+                    <button class="order-btn" onclick="window.location.href='/wedding'">View Collection</button>
+                </div>
+            </div>
+            
+            <div class="cake-card">
+                <div class="cake-image" style="background-image: url('/api/placeholder/400/320');"></div>
+                <div class="cake-details">
+                    <h3>Birthday Cakes</h3>
+                    <p class="cake-description">Fun and festive cakes to celebrate another trip around the sun. Available for all ages and themes.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">From $45</span>
+                    </div>
+                    <button class="order-btn" onclick="window.location.href='/birthday'">View Collection</button>
+                </div>
+            </div>
+            
+            <div class="cake-card float-animation">
+                <div class="ribbon ribbon-top-right"><span>NEW</span></div>
+                <div class="cake-image" style="background-image: url('/api/placeholder/400/320');"></div>
+                <div class="cake-details">
+                    <h3>Anniversary Cakes</h3>
+                    <p class="cake-description">Celebrate years of love with our specially designed anniversary cakes, from simple elegance to ornate luxury.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">From $80</span>
+                    </div>
+                    <button class="order-btn" onclick="window.location.href='/anniversary'">View Collection</button>
+                </div>
+            </div>
+            
+            <div class="cake-card">
+                <div class="cake-image" style="background-image: url('/api/placeholder/400/320');"></div>
+                <div class="cake-details">
+                    <h3>Cupcakes</h3>
+                    <p class="cake-description">Adorable mini treats perfect for any occasion. Available individually or in beautifully arranged platters.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">From $3.50 each</span>
+                    </div>
+                    <button class="order-btn" onclick="window.location.href='/cupcakes'">View Collection</button>
+                </div>
+            </div>
+            
+            <div class="cake-card">
+                <div class="cake-image" style="background-image: url('/api/placeholder/400/320');"></div>
+                <div class="cake-details">
+                    <h3>Graduation Cakes</h3>
+                    <p class="cake-description">Celebrate academic achievements with our specially designed graduation cakes. Perfect for the proud graduate!</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">From $65</span>
+                    </div>
+                    <button class="order-btn" onclick="window.location.href='/graduation'">View Collection</button>
+                </div>
+            </div>
+            
+            <div class="cake-card">
+                <div class="cake-image" style="background-image: url('/api/placeholder/400/320');"></div>
+                <div class="cake-details">
+                    <h3>Baby Shower Cakes</h3>
+                    <p class="cake-description">Sweet creations to welcome new arrivals. Gender reveal, themed, and personalized options available.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">From $55</span>
+                    </div>
+                    <button class="order-btn" onclick="window.location.href='/baby'">View Collection</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Seasonal Offerings Section -->
+        <section class="combinations">
+            <h2>Seasonal Offerings</h2>
+            <div class="combo-grid">
+                <div class="combo-card">
+                    <div class="combo-icon">🌸</div>
+                    <h3 class="combo-title">Spring Collection</h3>
+                    <p>Light and refreshing flavors with floral decorations. Perfect for spring celebrations.</p>
+                </div>
+                <div class="combo-card">
+                    <div class="combo-icon">☀️</div>
+                    <h3 class="combo-title">Summer Delights</h3>
+                    <p>Bright, fruity flavors and designs that capture the essence of summer fun.</p>
+                </div>
+                <div class="combo-card">
+                    <div class="combo-icon">🍁</div>
+                    <h3 class="combo-title">Autumn Harvest</h3>
+                    <p>Warm spices and rich flavors that bring comfort as the weather cools down.</p>
+                </div>
+                <div class="combo-card">
+                    <div class="combo-icon">❄️</div>
+                    <h3 class="combo-title">Winter Wonderland</h3>
+                    <p>Festive holiday designs and cozy flavors perfect for winter celebrations.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Testimonials Section -->
+        <section class="testimonials">
+            <h2>Customer Love</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">The wedding cake was everything we dreamed of and more. Not only was it stunning, but it tasted incredible too! All our guests were impressed.</p>
+                    <p class="testimonial-author">- Sarah & Michael</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">My daughter's unicorn birthday cake was magical! The design was exactly what she wanted and the cake itself was delicious. Thank you for making her day special!</p>
+                    <p class="testimonial-author">- Jennifer P.</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Our 50th anniversary cake was elegant and tasted just like our original wedding cake. What a wonderful way to celebrate half a century together.</p>
+                    <p class="testimonial-author">- Robert & Eleanor</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Custom Orders Section -->
+        <section class="custom-orders">
+            <h2>Can't Find What You're Looking For?</h2>
+            <div class="custom-order-content">
+                <div class="custom-order-image" style="background-image: url('/api/placeholder/400/320');"></div>
+                <div class="custom-order-text">
+                    <p>We love creating unique, one-of-a-kind cakes. If you have a special design in mind or need a custom cake for a specific occasion, our talented team is ready to bring your vision to life.</p>
+                    <button class="order-btn" onclick="window.location.href='/contact'">Request Custom Order</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+
+    <!-- Image Modal -->
+<div id="imageModal" class="image-modal">
+    <span class="close-image-modal">&times;</span>
+    <img class="modal-content-img" id="modalImage">
+    <div id="caption" class="modal-caption"></div>
+</div>
+    
+</main>
+
+<%- include('partials/footer') %>

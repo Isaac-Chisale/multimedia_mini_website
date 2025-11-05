@@ -1,0 +1,648 @@
+<%- include('partials/header') %>
+<main>
+    <!-- User Welcome Bar -->
+
+<% if (typeof user === 'object' && user && user.first_name) { %>
+  <div class="user-welcome-bar">
+      <div class="welcome-container">
+          <div class="welcome-content">
+              <h2 class="welcome-heading">Welcome back, <%= user.first_name %>!</h2>
+              <p class="welcome-subtext">We're delighted to see you again. Explore our latest cake creations!</p>
+          </div>
+          <div class="user-actions">
+              <a href="/logout" class="btn-logout">Log Out</a>
+          </div>
+      </div>
+  </div>
+  <% } %>
+
+    <!-- Navigation -->
+<header class="navi">
+    <div class="navigation">
+        <h1 class="logo">cAkE-FoUnTaIn</h1>
+        <ul class="navigation-list">
+            <li><a href="/about" class="nav-link">About</a></li>
+            <li><a href="/faq" class="nav-link">FAQ</a></li>
+            <li class="dropdown">
+                <a href="#" class="nav-link">Categories</a>
+                <ul class="drop-down">
+                    <li><a href="/wedding-cakes">Wedding Cakes</a></li>
+                    <li><a href="/birthday-cakes">Birthday Cakes</a></li>
+                    <li><a href="/anniversary-cakes">Anniversary Cakes</a></li>
+                    <li><a href="/cupcakes">Cup Cakes</a></li>
+                </ul>
+            </li>
+            <li class="theme-toggle-container">
+                <button id="themeToggle" class="theme-toggle">
+                    <svg class="sun-icon" viewBox="0 0 24 24">
+                        <path d="M12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.65 0-3 1.35-3 3s1.35 3 3 3 3-1.35 3-3-1.35-3-3-3zm0-2V4m0 16v-3m8-8h-3m-10 0H4m14.66 6.66l-2.12-2.12M7.46 7.46l-2.12-2.12m12.32 0L15.54 7.46M7.46 16.54l-2.12 2.12"></path>
+                    </svg>
+                    <svg class="moon-icon" viewBox="0 0 24 24" style="display: none;">
+                        <path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"></path>
+                    </svg>
+                    <span class="toggle-text">Switch to Dark Mode</span>
+                </button>
+            </li>
+        </ul>
+    </div>
+</header>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content-wrapper">
+            <div class="hero-container">
+                <h2>You wanna make your loved one feel special?</h2>
+                <p>Cake Fountain has got you covered</p>
+                <div class="cta-buttons">
+                    <a href="/signup" class="btn btn-primary">Join Now</a>
+                    <a href="/cakes" class="btn btn-secondary">Browse Cakes</a>
+                </div>
+            </div>
+            <div class="hero-image-container">
+                <div class="hero-image-gradient"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Cakes Section -->
+    <section class="featured-cakes">
+        <h2><%= user ? 'Recommended For You' : 'Featured Cakes' %></h2>
+        <div class="cake-grid">
+            <% if (featuredCakes && featuredCakes.length > 0) { %>
+                <% featuredCakes.forEach(cake => { %>
+                <div class="cake-card">
+                    <div class="image-container">
+                        <% if (cake.image_url) { %>
+                        <img src="<%= cake.image_url %>" 
+                             alt="<%= cake.name %>" 
+                             class="cake-image"
+                             onerror="this.onerror=null; this.src='/images/placeholder.jpg';">
+                        <% } else { %>
+                        <img src="/images/placeholder.jpg" 
+                             alt="<%= cake.name %> (No Image)" 
+                             class="cake-image">
+                        <% } %>
+                    </div>
+                    <h3><%= cake.name %></h3>
+                    <p class="price">$<%= typeof cake.price === 'number' ? cake.price.toFixed(2) : Number(cake.price).toFixed(2) %></p>
+                </div>
+                <% }); %>
+            <% } else { %>
+                <p class="no-cakes">No featured cakes available at the moment.</p>
+            <% } %>
+        </div>
+    </section>
+
+<!-- Our Bakers Introduction Section -->
+<section class="our-bakers">
+    <div class="section-header">
+        <h2 class="section-title">Meet The Artisans Behind Your Celebrations</h2>
+    </div>
+    <div class="intro-text">
+        <p>Every cake tells a story - of celebration, love, and cherished moments. Our master bakers bring these stories to life through their artistry and passion. Click on any of our talented team members below to explore their specialty cake categories.</p>
+    </div>
+    <div class="bakers-gallery">
+        <div class="baker-card" data-category="wedding">
+            <div class="baker-image">
+                <img src="/images/chef1.jpg" 
+                     alt="Chef Maria" 
+                     loading="lazy"
+                     onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
+            </div>
+            <div class="baker-info">
+                <h3>Chef Maria</h3>
+                <p class="baker-title">Wedding Cake Specialist</p>
+                <p class="baker-description">Maria transforms wedding dreams into edible masterpieces with her elegant designs and meticulous attention to detail.</p>
+            </div>
+        </div>
+        <div class="baker-card" data-category="birthday">
+            <div class="baker-image">
+                <img src="/images/chef2.jpg" 
+                     alt="Chef James" 
+                     loading="lazy"
+                     onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
+            </div>
+            <div class="baker-info">
+                <h3>Chef James</h3>
+                <p class="baker-title">Birthday Cake Artist</p>
+                <p class="baker-description">James specializes in bringing joy and wonder to birthday celebrations with his vibrant, personality-filled creations.</p>
+            </div>
+        </div>
+        <div class="baker-card" data-category="anniversary">
+            <div class="baker-image">
+                <img src="/images/team/baker3.jpg" 
+                     alt="Chef Sofia" 
+                     loading="lazy"
+                     onerror="this.src='/images/placeholder.jpg'; this.onerror=null;">
+            </div>
+            <div class="baker-info">
+                <h3>Chef Sofia</h3>
+                <p class="baker-title">Anniversary & Cupcake Expert</p>
+                <p class="baker-description">Sofia's romantic designs and delicate cupcakes perfectly capture the essence of lasting love and sweet celebrations.</p>
+            </div>
+        </div>
+    </div>
+    <div class="baker-quote">
+        <blockquote>"Our cakes aren't just desserts - they're the centerpiece of your most precious memories. Explore our categories below to find the perfect creation for your special occasion."</blockquote>
+    </div>
+</section>
+
+<!-- Category Sections -->
+ <!-- Wedding Cakes Section -->
+<div class="category-section wedding">
+    <div class="category-header">
+        <h3 class="category-name">Wedding Cakes</h3>
+    </div>
+    <div class="category-content">
+        <div class="category-info">
+            <p class="category-description">
+                Make your special day unforgettable with our elegantly designed wedding cakes.
+            </p>
+            <ul class="category-features">
+                <li>Custom designs to match your wedding theme</li>
+                <li>Premium ingredients for exceptional taste</li>
+                <li>Multi-tier options for any wedding size</li>
+                <li>Free tasting sessions for couples</li>
+            </ul>
+            <div class="cake-preview">
+                <img src="/images/cakes/wedding/wedding-cake1.jpg" 
+                     alt="Wedding cake preview" 
+                     class="cake-thumbnail" 
+                     loading="lazy"
+                     width="80"
+                     height="80"
+                     onerror="this.src='/images/placeholder.jpg'; this.onerror=null;"
+                     onload="this.classList.add('loaded')">
+                <img src="/images/cakes/wedding/wedding-cake2.jpg" 
+                     alt="Wedding cake preview" 
+                     class="cake-thumbnail" 
+                     loading="lazy"
+                     width="80"
+                     height="80"
+                     onerror="this.src='/images/placeholder.jpg'; this.onerror=null;"
+                     onload="this.classList.add('loaded')">
+                <img src="/images/cakes/wedding/wedding-cake3.jpg" 
+                     alt="Wedding cake preview" 
+                     class="cake-thumbnail" 
+                     loading="lazy"
+                     width="80"
+                     height="80"
+                     onerror="this.src='/images/placeholder.jpg'; this.onerror=null;"
+                     onload="this.classList.add('loaded')">
+            </div>
+            <a href="/wedding" class="btn-browse">Browse Wedding Cakes</a>
+        </div>
+        <div class="video-container">
+
+<!-- Add this button as a direct click handler that bypasses all your existing logic -->
+
+            <% if (weddingVideo) { %>
+            <div class="video-wrapper"></div>
+                <div class="custom-video-player" 
+                     data-video="<%= weddingVideo.video_path %>" 
+                     data-poster="<%= weddingVideo.thumbnail_path %>">
+                    <!-- Video player structure -->
+                    <div class="video-poster">
+                        <img src="<%= weddingVideo.thumbnail_path %>" 
+                             alt="<%= weddingVideo.title %>"
+                             onerror="this.src='/images/placeholder.jpg'">
+                        <div class="play-button">
+                            <svg viewBox="0 0 24 24" class="play-icon">
+                                <path fill="#fff" d="M8 5v14l11-7z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <video controls playsinline>
+                        <!-- Remove the hardcoded path and use the database value -->
+                        <source src="<%= weddingVideo.video_path %>" 
+                                type="video/mp4">
+                        <p>Your browser doesn't support HTML5 video. Here is a <a href="<%= weddingVideo.video_path %>">link to the video</a> instead.</p>
+                    </video>
+                    <div class="video-controls">
+                        <div class="progress-bar">
+                            <div class="progress"></div>
+                        </div>
+                        <div class="control-buttons">
+                            <div class="left-controls">
+                                <button class="control-button play-pause">
+                                    <svg viewBox="0 0 24 24" class="pause-icon">
+                                        <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path>
+                                    </svg>
+                                    <svg viewBox="0 0 24 24" class="play-icon" style="display: none;">
+                                        <path d="M8 5v14l11-7z"></path>
+                                    </svg>
+                                </button>
+                                <div class="volume-control">
+                                    <button class="control-button volume">
+                                        <svg viewBox="0 0 24 24" class="volume-icon">
+                                            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"></path>
+                                        </svg>
+                                        <svg viewBox="0 0 24 24" class="mute-icon" style="display: none;">
+                                            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"></path>
+                                        </svg>
+                                    </button>
+                                    <input type="range" class="volume-slider" min="0" max="1" step="0.1" value="1">
+                                </div>
+                                <span class="time-display">0:00 / 0:00</span>
+                            </div>
+                            <div class="right-controls">
+                                <button class="control-button fullscreen">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        
+            
+                <div class="video-info">
+                    <%= weddingVideo.description || 'Watch how we craft the perfect weding cake for your special day.' %>
+                </div>
+            
+            <% } else { %>
+                <div class="no-video">
+                    <img src="/images/video-placeholder.jpg" alt="Video coming soon">
+                    <p>Video coming soon for wedding cake!</p>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</div>
+</div>
+
+<!-- Birthday Cakes Section -->
+<div class="category-section birthday">
+    <div class="category-header">
+        <h3 class="category-name">Birthday Cakes</h3>
+    </div>
+    <div class="category-content">
+        <div class="category-info">
+            <p class="category-description">
+                Celebrate another year of life with our vibrant and personalized birthday cakes.
+            </p>
+            <ul class="category-features">
+                <li>Customized themes for all ages</li>
+                <li>Photo cakes available</li>
+                <li>Variety of flavors and fillings</li>
+                <li>Same-day delivery options</li>
+            </ul>
+            <div class="cake-preview">
+                <img src="/images/cakes/birthday/birthday-cake1.jpg" 
+                     alt="Birthday cake preview" 
+                     class="cake-thumbnail" 
+                     loading="lazy"
+                     width="80"
+                     height="80"
+                     onerror="this.src='/images/placeholder.jpg'; this.onerror=null;"
+                     onload="this.classList.add('loaded')">
+                <img src="/images/cakes/birthday/birthday-cake2.jpg" 
+                     alt="Birthday cake preview" 
+                     class="cake-thumbnail" 
+                     loading="lazy"
+                     width="80"
+                     height="80"
+                     onerror="this.src='/images/placeholder.jpg'; this.onerror=null;"
+                     onload="this.classList.add('loaded')">
+                <img src="/images/cakes/birthday/birthday-cake3.jpg" 
+                     alt="Birthday cake preview" 
+                     class="cake-thumbnail" 
+                     loading="lazy"
+                     width="80"
+                     height="80"
+                     onerror="this.src='/images/placeholder.jpg'; this.onerror=null;"
+                     onload="this.classList.add('loaded')">
+            </div>
+            <a href="/birthday" class="btn-browse">Browse Birthday Cakes</a>
+        </div>
+
+        <div class="video-container">
+            <% if (birthdayVideo) { %>
+            <div class="video-wrapper"></div>
+                <div class="custom-video-player" 
+                     data-video="<%= birthdayVideo.video_path %>" 
+                     data-poster="<%= birthdayVideo.thumbnail_path %>">
+                    <!-- Video player structure -->
+                    <div class="video-poster">
+                        <img src="<%= birthdayVideo.thumbnail_path %>" 
+                             alt="<%= birthdayVideo.title %>"
+                             onerror="this.src='/images/placeholder.jpg'">
+                        <div class="play-button">
+                            <svg viewBox="0 0 24 24" class="play-icon">
+                                <path fill="#fff" d="M8 5v14l11-7z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <video controls playsinline>
+                        <!-- Remove the hardcoded path and use the database value -->
+                        <source src="<%= birthdayVideo.video_path %>" 
+                                type="video/mp4">
+                        <p>Your browser doesn't support HTML5 video. Here is a <a href="<%= birthdayVideo.video_path %>">link to the video</a> instead.</p>
+                    </video>
+                    <div class="video-controls">
+                        <div class="progress-bar">
+                            <div class="progress"></div>
+                        </div>
+                        <div class="control-buttons">
+                            <div class="left-controls">
+                                <button class="control-button play-pause">
+                                    <svg viewBox="0 0 24 24" class="pause-icon">
+                                        <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path>
+                                    </svg>
+                                    <svg viewBox="0 0 24 24" class="play-icon" style="display: none;">
+                                        <path d="M8 5v14l11-7z"></path>
+                                    </svg>
+                                </button>
+                                <div class="volume-control">
+                                    <button class="control-button volume">
+                                        <svg viewBox="0 0 24 24" class="volume-icon">
+                                            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"></path>
+                                        </svg>
+                                        <svg viewBox="0 0 24 24" class="mute-icon" style="display: none;">
+                                            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"></path>
+                                        </svg>
+                                    </button>
+                                    <input type="range" class="volume-slider" min="0" max="1" step="0.1" value="1">
+                                </div>
+                                <span class="time-display">0:00 / 0:00</span>
+                            </div>
+                            <div class="right-controls">
+                                <button class="control-button fullscreen">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="video-info">
+                    <%= birthdayVideo.description || 'See our creative process for designing personalized cakes.' %>
+                </div>
+            </div>
+            <% } else { %>
+                <div class="no-video">
+                    <img src="/images/video-placeholder.jpg" alt="Video coming soon">
+                    <p>Video coming soon for cupcakes!</p>
+                </div>
+            <% } %>
+        </div>
+    
+    </div>
+</div>
+
+<!-- Anniversary Cakes Section -->
+<div class="category-section anniversary">
+    <div class="category-header">
+        <h3 class="category-name">Anniversary Cakes</h3>
+    </div>
+    <div class="category-content">
+        <div class="category-info">
+            <p class="category-description">
+                Commemorate your love story with our exquisite anniversary cakes.
+            </p>
+            <ul class="category-features">
+                <li>Elegant designs for milestone celebrations</li>
+                <li>Custom messages and toppers</li>
+                <li>Luxury ingredients and decorations</li>
+                <li>Special packaging for gift deliveries</li>
+            </ul>
+            <div class="cake-preview">
+                <img src="/images/cakes/anniversary/anniversary1.jpg" 
+                     alt="Anniversary cake preview" 
+                     class="cake-thumbnail" 
+                     loading="lazy"
+                     width="80"
+                     height="80"
+                     onerror="this.src='/images/placeholder.jpg'; this.onerror=null;"
+                     onload="this.classList.add('loaded')">
+                <img src="/images/cakes/anniversary/anniversary2.jpg" 
+                     alt="Anniversary cake preview" 
+                     class="cake-thumbnail" 
+                     loading="lazy"
+                     width="80"
+                     height="80"
+                     onerror="this.src='/images/placeholder.jpg'; this.onerror=null;"
+                     onload="this.classList.add('loaded')">
+                <img src="/images/cakes/anniversary/anniversary3.jpg" 
+                     alt="Anniversary cake preview" 
+                     class="cake-thumbnail" 
+                     loading="lazy"
+                     width="80"
+                     height="80"
+                     onerror="this.src='/images/placeholder.jpg'; this.onerror=null;"
+                     onload="this.classList.add('loaded')">
+            </div>
+            <a href="/anniversary" class="btn-browse">Browse Anniversary Cakes</a>
+        </div>
+
+        <div class="video-container">
+            <% if (anniversaryVideo) { %>
+                <div class="video-wrapper">
+                <div class="custom-video-player" 
+                     data-video="<%= anniversaryVideo.video_path %>" 
+                     data-poster="<%= anniversaryVideo.thumbnail_path %>">
+                    <!-- Video player structure -->
+                    <div class="video-poster">
+                        <img src="<%= anniversaryVideo.thumbnail_path %>" 
+                             alt="<%= anniversaryVideo.title %>"
+                             onerror="this.src='/images/placeholder.jpg'">
+                        <div class="play-button">
+                            <svg viewBox="0 0 24 24" class="play-icon">
+                                <path fill="#fff" d="M8 5v14l11-7z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <video controls playsinline>
+                        <!-- Remove the hardcoded path and use the database value -->
+                        <source src="<%= anniversaryVideo.video_path %>" 
+                                type="video/mp4">
+                        <p>Your browser doesn't support HTML5 video. Here is a <a href="<%= anniversaryVideo.video_path %>">link to the video</a> instead.</p>
+                    </video>
+                    <div class="video-controls">
+                        <div class="progress-bar">
+                            <div class="progress"></div>
+                        </div>
+                        <div class="control-buttons">
+                            <div class="left-controls">
+                                <button class="control-button play-pause">
+                                    <svg viewBox="0 0 24 24" class="pause-icon">
+                                        <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path>
+                                    </svg>
+                                    <svg viewBox="0 0 24 24" class="play-icon" style="display: none;">
+                                        <path d="M8 5v14l11-7z"></path>
+                                    </svg>
+                                </button>
+                                <div class="volume-control">
+                                    <button class="control-button volume">
+                                        <svg viewBox="0 0 24 24" class="volume-icon">
+                                            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"></path>
+                                        </svg>
+                                        <svg viewBox="0 0 24 24" class="mute-icon" style="display: none;">
+                                            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"></path>
+                                        </svg>
+                                    </button>
+                                    <input type="range" class="volume-slider" min="0" max="1" step="0.1" value="1">
+                                </div>
+                                <span class="time-display">0:00 / 0:00</span>
+                            </div>
+                            <div class="right-controls">
+                                <button class="control-button fullscreen">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>   
+            </div>
+        
+                <div class="video-info">
+                    <%= anniversaryVideo.description || 'Discover how we create anniversary cakes that celebrate lasting love.' %>
+                </div>
+            </div>    
+            <% } else { %>
+                <div class="no-video">
+                    <img src="/images/video-placeholder.jpg" alt="Video coming soon">
+                    <p>Video coming soon for anniversary!</p>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</div>
+</div>
+
+<!-- Cupcakes Section -->
+
+<div class="category-section cupcakes">
+    <div class="category-header">
+        <h3 class="category-name">Cupcakes</h3>
+    </div>
+    <div class="category-content">
+        <div class="category-info">
+            <p class="category-description">
+                Our delightful cupcakes are perfect for any occasion.
+            </p>
+            <ul class="category-features">
+                <li>Perfect for events and parties</li>
+                <li>Custom decorations and toppers</li>
+                <li>Gluten-free and vegan options</li>
+                <li>Bulk orders with special pricing</li>
+            </ul>
+            <div class="cake-preview">
+                <img src="/images/cakes/cupcakes/cupcakes.jpg" 
+                     alt="Cupcake preview" 
+                     class="cake-thumbnail" 
+                     loading="lazy"
+                     width="80"
+                     height="80"
+                     onerror="this.src='/images/placeholder.jpg'; this.onerror=null;"
+                     onload="this.classList.add('loaded')">
+                <img src="/images/cakes/cupcakes/cupcake2.jpg" 
+                     alt="Cupcake preview" 
+                     class="cake-thumbnail" 
+                     loading="lazy"
+                     width="80"
+                     height="80"
+                     onerror="this.src='/images/placeholder.jpg'; this.onerror=null;"
+                     onload="this.classList.add('loaded')">
+                <img src="/images/cakes/cupcakes/cupcake3.jpg" 
+                     alt="Cupcake preview" 
+                     class="cake-thumbnail" 
+                     loading="lazy"
+                     width="80"
+                     height="80"
+                     onerror="this.src='/images/placeholder.jpg'; this.onerror=null;"
+                     onload="this.classList.add('loaded')">
+            </div>
+            <a href="/cupcakes" class="btn-browse">Browse Cupcakes</a>
+        </div>
+
+        <div class="video-container">
+            <% if (cupcakesVideo) { %>
+                <div class="video-wrapper">
+                <div class="custom-video-player" 
+                     data-video="<%= cupcakesVideo.video_path %>" 
+                     data-poster="<%= cupcakesVideo.thumbnail_path %>">
+                    <!-- Video player structure -->
+                    <div class="video-poster">
+                        <img src="<%= cupcakesVideo.thumbnail_path %>" 
+                             alt="<%= cupcakesVideo.title %>"
+                             onerror="this.src='/images/placeholder.jpg'">
+                        <div class="play-button">
+                            <svg viewBox="0 0 24 24" class="play-icon">
+                                <path fill="#fff" d="M8 5v14l11-7z"></path>
+                            </svg>
+                        </div>
+                    </div>
+        
+                    <video controls playsinline>
+                        <!-- Remove the hardcoded path and use the database value -->
+                        <source src="<%= cupcakesVideo.video_path %>" 
+                                type="video/mp4">
+                        <p>Your browser doesn't support HTML5 video. Here is a <a href="<%= cupcakesVideo.video_path %>">link to the video</a> instead.</p>
+                    </video>
+                    <div class="video-controls">
+                        <div class="progress-bar">
+                            <div class="progress"></div>
+                        </div>
+                        <div class="control-buttons">
+                            <div class="left-controls">
+                                <button class="control-button play-pause">
+                                    <svg viewBox="0 0 24 24" class="pause-icon">
+                                        <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"></path>
+                                    </svg>
+                                    <svg viewBox="0 0 24 24" class="play-icon" style="display: none;">
+                                        <path d="M8 5v14l11-7z"></path>
+                                    </svg>
+                                </button>
+                                <div class="volume-control">
+                                    <button class="control-button volume">
+                                        <svg viewBox="0 0 24 24" class="volume-icon">
+                                            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"></path>
+                                        </svg>
+                                        <svg viewBox="0 0 24 24" class="mute-icon" style="display: none;">
+                                            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"></path>
+                                        </svg>
+                                    </button>
+                                    <input type="range" class="volume-slider" min="0" max="1" step="0.1" value="1">
+                                </div>
+                                <span class="time-display">0:00 / 0:00</span>
+                            </div>
+                            <div class="right-controls">
+                                <button class="control-button fullscreen">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>    
+            </div>
+        
+                <div class="video-info">
+                    <%= cupcakesVideo.description || 'Watch how we bake and decorate our delicious cupcakes.' %>
+                </div>
+            </div>    
+            <% } else { %>
+                <div class="no-video">
+                    <img src="/images/video-placeholder.jpg" alt="Video coming soon">
+                    <p>Video coming soon for cupcakes!</p>
+                </div>
+            <% } %>
+        </div>
+    </div>
+  </div>
+
+</section>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="image-modal">
+        <span class="close-image-modal">&times;</span>
+        <img class="modal-content-img" id="modalImage">
+        <div id="caption" class="modal-caption"></div>
+    </div>
+
+</main>
+<%- include('partials/footer') %>

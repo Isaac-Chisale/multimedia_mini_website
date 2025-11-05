@@ -1,0 +1,348 @@
+<%- include('partials/header') %>
+<main>
+
+    <header>
+        <div class="logo">Cake Fountain</div>
+        <p>Indulge in our delicious selection of gourmet cupcakes!</p>
+    </header>
+    
+    <nav>
+        <a href="/">Home</a>
+        <a href="/wedding">Wedding Cakes</a>
+        <a href="/birthday">Birthday Cakes</a>
+        <a href="/anniversary">Anniversary Cakes</a>
+        <a href="/graduation">Graduation Cakes</a>
+        <a href="/babyShower">BabyShower Cakes</a>
+        <a href="/cupcakes" class="active">Cupcakes</a>
+        <a href="/contact">Contact</a>
+    </nav>
+    
+    <div class="container">
+        <h1 class="page-title">Cupcakes</h1>
+        <p class="page-subtitle">Discover our collection of delectable cupcakes perfect for any occasion</p>
+        
+        <!-- Featured Cupcake Section -->
+        <section class="featured-cake">
+            <div class="featured-image" style="background-image: url('/images/cakes/categories/cupcakes/cupcake11.jpg');"></div>
+            <div class="featured-content">
+                <h2>May's Special: Seasonal Berry Blast</h2>
+                <p>Our most popular cupcake this month features vanilla cake with a mixed berry buttercream frosting, topped with fresh berries and a light dusting of powdered sugar. Perfect for spring celebrations or as a delightful treat!</p>
+                <span class="featured-price">$4.50 each or $24 for a half dozen</span>
+                <button class="order-btn" data-cake="Seasonal Berry Blast" data-price="4.50">Order This Special Cupcake</button>
+            </div>
+        </section>
+        
+        <div class="filters">
+            <div class="filter-group">
+                <label for="flavor">Flavor:</label>
+                <select id="flavor">
+                    <option value="">All Flavors</option>
+                    <option value="chocolate">Chocolate</option>
+                    <option value="vanilla">Vanilla</option>
+                    <option value="strawberry">Strawberry</option>
+                    <option value="red-velvet">Red Velvet</option>
+                    <option value="lemon">Lemon</option>
+                    <option value="caramel">Caramel</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="price">Price Range:</label>
+                <select id="price">
+                    <option value="">All Prices</option>
+                    <option value="under3">Under $3</option>
+                    <option value="3to5">$3 - $5</option>
+                    <option value="over5">Over $5</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="packaging">Packaging:</label>
+                <select id="packaging">
+                    <option value="">All Options</option>
+                    <option value="single">Single</option>
+                    <option value="box4">Box of 4</option>
+                    <option value="box6">Box of 6</option>
+                    <option value="box12">Box of 12</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="search">Search:</label>
+                <input type="text" id="search" placeholder="Search cupcakes...">
+            </div>
+        </div>
+        
+        <div class="cakes-grid" id="cakesGrid">
+            <!-- Cupcake Cards -->
+            <div class="cake-card">
+                <div class="ribbon ribbon-top-right"><span>BEST SELLER</span></div>
+                <div class="cake-image" style="background-image: url('/images/cakes/categories/cupcakes/cupcake13.jpg');"></div>
+                <div class="cake-details">
+                    <h3>Triple Chocolate</h3>
+                    <p class="cake-description">Chocolate cake with chocolate ganache filling and chocolate buttercream frosting, topped with chocolate shavings.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">$3.95 each</span>
+                        <span class="cake-flavor">Chocolate</span>
+                    </div>
+                    <button class="order-btn" data-cake="Triple Chocolate" data-price="3.95">Order Now</button>
+                </div>
+            </div>
+            
+            <div class="cake-card">
+                <div class="cake-image" style="background-image: url('/images/cakes/categories/cupcakes/cupcake1.jpg');"></div>
+                <div class="cake-details">
+                    <h3>Classic Vanilla</h3>
+                    <p class="cake-description">Light vanilla cake with creamy vanilla buttercream frosting and colorful sprinkles.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">$3.50 each</span>
+                        <span class="cake-flavor">Vanilla</span>
+                    </div>
+                    <button class="order-btn" data-cake="Classic Vanilla" data-price="3.50">Order Now</button>
+                </div>
+            </div>
+            
+            <div class="cake-card float-animation">
+                <div class="ribbon ribbon-top-right"><span>KIDS FAVORITE</span></div>
+                <div class="cake-image" style="background-image: url('/images/cakes/categories/cupcakes/cupcake8.jpg');"></div>
+                <div class="cake-details">
+                    <h3>Confetti Celebration</h3>
+                    <p class="cake-description">Funfetti cake filled with rainbow sprinkles and topped with buttercream and more sprinkles.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">$3.75 each</span>
+                        <span class="cake-flavor">Vanilla</span>
+                    </div>
+                    <button class="order-btn" data-cake="Confetti Celebration" data-price="3.75">Order Now</button>
+                </div>
+            </div>
+            
+            <div class="cake-card">
+                <div class="cake-image" style="background-image: url('/images/cakes/categories/cupcakes/cupcake6.jpg');"></div>
+                <div class="cake-details">
+                    <h3>Red Velvet Swirl</h3>
+                    <p class="cake-description">Classic red velvet cupcake with cream cheese frosting and decorative red swirl.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">$4.25 each</span>
+                        <span class="cake-flavor">Red Velvet</span>
+                    </div>
+                    <button class="order-btn" data-cake="Red Velvet Swirl" data-price="4.25">Order Now</button>
+                </div>
+            </div>
+            
+            <div class="cake-card">
+                <div class="cake-image" style="background-image: url('/images/cakes/categories/cupcakes/cupcake12.jpg');"></div>
+                <div class="cake-details">
+                    <h3>Strawberry Fields</h3>
+                    <p class="cake-description">Strawberry cupcake with strawberry buttercream and fresh strawberry slice garnish.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">$4.25 each</span>
+                        <span class="cake-flavor">Strawberry</span>
+                    </div>
+                    <button class="order-btn" data-cake="Strawberry Fields" data-price="4.25">Order Now</button>
+                </div>
+            </div>
+            
+            <div class="cake-card">
+                <div class="cake-image" style="background-image: url('/images/cakes/categories/cupcakes/cupcake16.jpg');"></div>
+                <div class="cake-details">
+                    <h3>Lemon Drop</h3>
+                    <p class="cake-description">Zesty lemon cupcake with lemon curd filling and lemon buttercream frosting.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">$4.00 each</span>
+                        <span class="cake-flavor">Lemon</span>
+                    </div>
+                    <button class="order-btn" data-cake="Lemon Drop" data-price="4.00">Order Now</button>
+                </div>
+            </div>
+            
+            <div class="cake-card">
+                <div class="cake-image" style="background-image: url('/images/cakes/categories/cupcakes/cupcake20.jpg');"></div>
+                <div class="cake-details">
+                    <h3>Salted Caramel</h3>
+                    <p class="cake-description">Caramel cupcake filled with caramel, topped with salted caramel frosting and a caramel drizzle.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">$4.50 each</span>
+                        <span class="cake-flavor">Caramel</span>
+                    </div>
+                    <button class="order-btn" data-cake="Salted Caramel" data-price="4.50">Order Now</button>
+                </div>
+            </div>
+            
+            <div class="cake-card">
+                <div class="cake-image" style="background-image: url('/images/cakes/categories/cupcakes/cupcake7.jpg');"></div>
+                <div class="cake-details">
+                    <h3>Mint Chocolate Chip</h3>
+                    <p class="cake-description">Chocolate cupcake with mint buttercream frosting and chocolate chips.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">$4.25 each</span>
+                        <span class="cake-flavor">Chocolate</span>
+                    </div>
+                    <button class="order-btn" data-cake="Mint Chocolate Chip" data-price="4.25">Order Now</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Popular Combinations Section -->
+        <section class="combinations">
+            <h2>Popular Cupcake Boxes</h2>
+            <div class="combo-grid">
+                <div class="combo-card">
+                    <div class="combo-icon">🎂</div>
+                    <h3 class="combo-title">Birthday Box</h3>
+                    <p>6 assorted cupcakes: Vanilla, Chocolate, and Confetti Celebration. Perfect for any birthday!</p>
+                </div>
+                <div class="combo-card">
+                    <div class="combo-icon">🍫</div>
+                    <h3 class="combo-title">Chocolate Lovers</h3>
+                    <p>6 chocolate cupcakes: Triple Chocolate and Mint Chocolate Chip. For the ultimate chocolate fan.</p>
+                </div>
+                <div class="combo-card">
+                    <div class="combo-icon">🍓</div>
+                    <h3 class="combo-title">Fruity Delight</h3>
+                    <p>6 fruit-flavored cupcakes: Strawberry Fields, Lemon Drop, and Seasonal Berry Blast.</p>
+                </div>
+                <div class="combo-card">
+                    <div class="combo-icon">✨</div>
+                    <h3 class="combo-title">Signature Collection</h3>
+                    <p>6 of our most popular flavors: one of each bestseller for a perfect sampling.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Testimonials Section -->
+        <section class="testimonials">
+            <h2>What Our Customers Say</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">The Triple Chocolate cupcakes were incredible! So moist and decadent. I ordered a dozen for my office and they were gone within minutes!</p>
+                    <p class="testimonial-author">- Rachel P.</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">I ordered the Signature Collection box for a family gathering. Everyone had their favorites, but the Salted Caramel was the unanimous winner!</p>
+                    <p class="testimonial-author">- David L.</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">The Confetti Celebration cupcakes were perfect for my daughter's birthday party. The kids loved them and the parents were impressed with the quality!</p>
+                    <p class="testimonial-author">- Amanda K.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeOrderModal">&times;</span>
+            <h2>Order Your Cupcakes</h2>
+            
+            <form id="orderForm" class="order-form">
+                <div class="form-group">
+                    <label for="cakeSelect">Selected Cupcake:</label>
+                    <input type="text" id="cakeSelect" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cakePrice">Price (each):</label>
+                    <input type="text" id="cakePrice" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label for="quantity">Quantity:</label>
+                    <select id="quantity" required>
+                        <option value="1">1 cupcake</option>
+                        <option value="4">Box of 4</option>
+                        <option value="6">Box of 6</option>
+                        <option value="12">Box of 12</option>
+                        <option value="custom">Custom Amount</option>
+                    </select>
+                </div>
+                
+                <div class="form-group" id="customQuantityGroup" style="display: none;">
+                    <label for="customQuantity">Custom Quantity:</label>
+                    <input type="number" id="customQuantity" min="1" value="1">
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerName">Your Name:</label>
+                    <input type="text" id="customerName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerEmail">Email:</label>
+                    <input type="email" id="customerEmail" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerPhone">Phone:</label>
+                    <input type="tel" id="customerPhone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="deliveryDate">Pickup/Delivery Date:</label>
+                    <input type="date" id="deliveryDate" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="deliveryMethod">Delivery Method:</label>
+                    <select id="deliveryMethod" required>
+                        <option value="pickup">Store Pickup</option>
+                        <option value="delivery">Local Delivery (+$10)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group full-width" id="deliveryAddressGroup" style="display: none;">
+                    <label for="deliveryAddress">Delivery Address:</label>
+                    <textarea id="deliveryAddress" placeholder="Enter your full delivery address"></textarea>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="specialInstructions">Special Instructions:</label>
+                    <textarea id="specialInstructions" placeholder="Any allergies or special requests?"></textarea>
+                </div>
+                
+                <div class="form-group full-width">
+                    <div class="order-summary">
+                        <h3>Order Summary</h3>
+                        <div class="summary-item">
+                            <span>Selected Cupcake:</span>
+                            <span id="summaryName"></span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Quantity:</span>
+                            <span id="summaryQuantity"></span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Unit Price:</span>
+                            <span id="summaryUnitPrice"></span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Subtotal:</span>
+                            <span id="summarySubtotal"></span>
+                        </div>
+                        <div class="summary-item" id="summaryDeliveryFee" style="display: none;">
+                            <span>Delivery Fee:</span>
+                            <span>$10.00</span>
+                        </div>
+                        <div class="summary-item total">
+                            <span>Total Price:</span>
+                            <span id="summaryPrice"></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group full-width">
+                    <button type="submit" class="submit-btn">Complete Order</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+<div id="imageModal" class="image-modal">
+    <span class="close-image-modal">&times;</span>
+    <img class="modal-content-img" id="modalImage">
+    <div id="caption" class="modal-caption"></div>
+</div>
+    
+</main>
+
+<%- include('partials/footer') %>

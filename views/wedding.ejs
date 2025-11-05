@@ -1,0 +1,349 @@
+<%- include('partials/header') %>
+<main>
+
+    <header>
+        <div class="logo">Cake Fountain</div>
+        <p>Make your special day unforgettable with our elegant wedding cakes!</p>
+    </header>
+    
+    <nav>
+        <a href="/">Home</a>
+        <a href="/wedding" class="active">Wedding Cakes</a>
+        <a href="/birthday">Birthday Cakes</a>
+        <a href="/anniversary">Anniversary Cakes</a>
+        <a href="/graduation">Graduation Cakes</a>
+        <a href="/babyShower">BabyShower Cakes</a>
+        <a href="/cupcakes">Cupcakes</a>
+        <a href="/contact">Contact</a>
+    </nav>
+    
+    <div class="container">
+        <h1 class="page-title">Wedding Cakes</h1>
+        <p class="page-subtitle">Exquisite wedding cakes designed to make your celebration truly memorable</p>
+        
+        <!-- Featured Cake Section -->
+        <section class="featured-cake">
+            <div class="featured-image" style="background-image: url('/images/cakes/categories/wedding/wedding2.jpg');"></div>
+            <div class="featured-content">
+                <h2>May's Special: Elegant Ivory Dream</h2>
+                <p>Our most sought-after wedding cake features four tiers of vanilla bean cake with champagne buttercream, adorned with hand-crafted sugar flowers and delicate pearl detailing. This timeless masterpiece will be the centerpiece of your celebration.</p>
+                <span class="featured-price">From $350</span>
+                <button class="order-btn" data-cake="Elegant Ivory Dream" data-price="350">Order This Special Cake</button>
+            </div>
+        </section>
+        
+        <div class="filters">
+            <div class="filter-group">
+                <label for="flavor">Flavor:</label>
+                <select id="flavor">
+                    <option value="">All Flavors</option>
+                    <option value="vanilla">Vanilla</option>
+                    <option value="chocolate">Chocolate</option>
+                    <option value="almond">Almond</option>
+                    <option value="lemon">Lemon</option>
+                    <option value="champagne">Champagne</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="price">Price Range:</label>
+                <select id="price">
+                    <option value="">All Prices</option>
+                    <option value="under200">Under $200</option>
+                    <option value="200to500">$200 - $500</option>
+                    <option value="500to1000">$500 - $1000</option>
+                    <option value="over1000">Over $1000</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="tiers">Tiers:</label>
+                <select id="tiers">
+                    <option value="">All Sizes</option>
+                    <option value="1tier">1 Tier</option>
+                    <option value="2tier">2 Tiers</option>
+                    <option value="3tier">3 Tiers</option>
+                    <option value="4tier">4+ Tiers</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="search">Search:</label>
+                <input type="text" id="search" placeholder="Search cakes...">
+            </div>
+        </div>
+        
+        <div class="cakes-grid" id="cakesGrid">
+            <!-- Wedding Cake Cards -->
+            <div class="cake-card">
+                <div class="ribbon ribbon-top-right"><span>BEST SELLER</span></div>
+                <div class="cake-image" style="background-image: url('/images/cakes/categories/wedding/wedding1.jpg');"></div>
+                <div class="cake-details">
+                    <h3>Classic White Elegance</h3>
+                    <p class="cake-description">Three-tier white cake with vanilla buttercream and delicate lace piping inspired by your wedding dress.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">From $280</span>
+                        <span class="cake-flavor">Vanilla</span>
+                    </div>
+                    <button class="order-btn" data-cake="Classic White Elegance" data-price="280">Order Now</button>
+                </div>
+            </div>
+            
+            <div class="cake-card">
+                <div class="cake-image" style="background-image: url('/images/cakes/categories/wedding/wedding9.jpg');"></div>
+                <div class="cake-details">
+                    <h3>Rustic Charm</h3>
+                    <p class="cake-description">Semi-naked cake with fresh berries and flowers, perfect for garden and countryside weddings.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">From $240</span>
+                        <span class="cake-flavor">Vanilla</span>
+                    </div>
+                    <button class="order-btn" data-cake="Rustic Charm" data-price="240">Order Now</button>
+                </div>
+            </div>
+            
+            <div class="cake-card float-animation">
+                <div class="ribbon ribbon-top-right"><span>TRENDING</span></div>
+                <div class="cake-image" style="background-image: url('/images/cakes/categories/wedding/wedding8.jpg');"></div>
+                <div class="cake-details">
+                    <h3>Gold Luxe</h3>
+                    <p class="cake-description">Champagne-infused cake with salted caramel filling and stunning gold leaf accents.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">From $320</span>
+                        <span class="cake-flavor">Champagne</span>
+                    </div>
+                    <button class="order-btn" data-cake="Gold Luxe" data-price="320">Order Now</button>
+                </div>
+            </div>
+            
+            <div class="cake-card">
+                <div class="cake-image" style="background-image: url('/images/cakes/categories/wedding/wedding6.jpg');"></div>
+                <div class="cake-details">
+                    <h3>Chocolate Indulgence</h3>
+                    <p class="cake-description">Rich chocolate cake with chocolate ganache, decorated with edible flowers and metallic details.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">From $290</span>
+                        <span class="cake-flavor">Chocolate</span>
+                    </div>
+                    <button class="order-btn" data-cake="Chocolate Indulgence" data-price="290">Order Now</button>
+                </div>
+            </div>
+            
+            <div class="cake-card">
+                <div class="cake-image" style="background-image: url('/images/cakes/categories/wedding/wedding5.jpg');"></div>
+                <div class="cake-details">
+                    <h3>Blush Romance</h3>
+                    <p class="cake-description">Almond cake with raspberry filling and ombré blush buttercream roses cascading down the tiers.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">From $310</span>
+                        <span class="cake-flavor">Almond</span>
+                    </div>
+                    <button class="order-btn" data-cake="Blush Romance" data-price="310">Order Now</button>
+                </div>
+            </div>
+            
+            <div class="cake-card">
+                <div class="cake-image" style="background-image: url('/images/cakes/categories/wedding/wedding7.jpg');"></div>
+                <div class="cake-details">
+                    <h3>Citrus Elegance</h3>
+                    <p class="cake-description">Zesty lemon cake with elderflower infused buttercream and hand-painted watercolor design.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">From $295</span>
+                        <span class="cake-flavor">Lemon</span>
+                    </div>
+                    <button class="order-btn" data-cake="Citrus Elegance" data-price="295">Order Now</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Popular Combinations Section -->
+        <section class="combinations">
+            <h2>Popular Flavor Combinations</h2>
+            <div class="combo-grid">
+                <div class="combo-card">
+                    <div class="combo-icon">✨</div>
+                    <h3 class="combo-title">Vanilla & Raspberry</h3>
+                    <p>A classic combination with a touch of elegance for traditional celebrations.</p>
+                </div>
+                <div class="combo-card">
+                    <div class="combo-icon">🥂</div>
+                    <h3 class="combo-title">Champagne & Strawberry</h3>
+                    <p>Perfect for romantic and sophisticated celebrations with a touch of luxury.</p>
+                </div>
+                <div class="combo-card">
+                    <div class="combo-icon">🍋</div>
+                    <h3 class="combo-title">Lemon & Elderflower</h3>
+                    <p>A refreshing pairing that adds a seasonal touch to spring and summer weddings.</p>
+                </div>
+                <div class="combo-card">
+                    <div class="combo-icon">🍫</div>
+                    <h3 class="combo-title">Chocolate & Salted Caramel</h3>
+                    <p>An indulgent combination for couples who love rich, decadent flavors.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Testimonials Section -->
+        <section class="testimonials">
+            <h2>What Our Couples Say</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Our Classic White Elegance cake was absolutely stunning! The detail matched my dress perfectly, and our guests couldn't stop talking about how delicious it was.</p>
+                    <p class="testimonial-author">- Emily & James</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">The Gold Luxe cake was a showstopper at our winter wedding. The champagne flavor was perfect and everyone was impressed by the gold detailing.</p>
+                    <p class="testimonial-author">- Rebecca & Thomas</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">We chose the Rustic Charm cake for our barn wedding, and it looked like it came straight out of a magazine! The fresh berries complemented the summer flavors perfectly.</p>
+                    <p class="testimonial-author">- Olivia & Nathan</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeOrderModal">&times;</span>
+            <h2>Order Your Wedding Cake</h2>
+            
+            <form id="orderForm" class="order-form">
+                <div class="form-group">
+                    <label for="cakeSelect">Selected Cake:</label>
+                    <input type="text" id="cakeSelect" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cakePrice">Starting Price:</label>
+                    <input type="text" id="cakePrice" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerName">Your Name:</label>
+                    <input type="text" id="customerName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="partnerName">Partner's Name:</label>
+                    <input type="text" id="partnerName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerEmail">Email:</label>
+                    <input type="email" id="customerEmail" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerPhone">Phone:</label>
+                    <input type="tel" id="customerPhone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="weddingDate">Wedding Date:</label>
+                    <input type="date" id="weddingDate" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="guestCount">Number of Guests:</label>
+                    <input type="number" id="guestCount" required min="10" step="10" placeholder="Approximate guest count">
+                </div>
+                
+                <div class="form-group">
+                    <label for="cakeTiers">Number of Tiers:</label>
+                    <select id="cakeTiers" required>
+                        <option value="">Select Tiers</option>
+                        <option value="1tier">1 Tier (serves up to 30)</option>
+                        <option value="2tier">2 Tiers (serves 30-70)</option>
+                        <option value="3tier">3 Tiers (serves 70-120)</option>
+                        <option value="4tier">4 Tiers (serves 120-200)</option>
+                        <option value="5tier">5+ Tiers (serves 200+)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customFlavor">Cake Flavors:</label>
+                    <select id="customFlavor" multiple>
+                        <option value="vanilla">Vanilla Bean</option>
+                        <option value="chocolate">Rich Chocolate</option>
+                        <option value="almond">Almond</option>
+                        <option value="lemon">Lemon</option>
+                        <option value="champagne">Champagne</option>
+                        <option value="redvelvet">Red Velvet</option>
+                        <option value="carrot">Carrot</option>
+                    </select>
+                    <small>Hold Ctrl/Cmd to select multiple flavors for different tiers</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="fillingFlavor">Filling Options:</label>
+                    <select id="fillingFlavor" multiple>
+                        <option value="vanilla">Vanilla Buttercream</option>
+                        <option value="chocolate">Chocolate Ganache</option>
+                        <option value="strawberry">Strawberry</option>
+                        <option value="raspberry">Raspberry</option>
+                        <option value="lemon">Lemon Curd</option>
+                        <option value="caramel">Salted Caramel</option>
+                        <option value="champagne">Champagne Buttercream</option>
+                    </select>
+                    <small>Hold Ctrl/Cmd to select multiple fillings for different tiers</small>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="designDescription">Design Details:</label>
+                    <textarea id="designDescription" placeholder="Describe your desired cake design, color scheme, and any special details you'd like to include..."></textarea>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="specialInstructions">Special Instructions:</label>
+                    <textarea id="specialInstructions" placeholder="Any dietary requirements, allergen information, or special requests?"></textarea>
+                </div>
+                
+                <div class="form-group full-width">
+                    <div class="order-summary">
+                        <h3>Order Summary</h3>
+                        <div class="summary-item">
+                            <span>Selected Cake Style:</span>
+                            <span id="summaryName"></span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Tiers:</span>
+                            <span id="summaryTiers"></span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Flavors:</span>
+                            <span id="summaryFlavor"></span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Wedding Date:</span>
+                            <span id="summaryDate"></span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Guest Count:</span>
+                            <span id="summaryGuests"></span>
+                        </div>
+                        <div class="summary-item total">
+                            <span>Estimated Price:</span>
+                            <span id="summaryPrice"></span>
+                        </div>
+                        <p class="summary-note">*Final price will be confirmed after consultation</p>
+                    </div>
+                </div>
+                
+                <div class="form-group full-width">
+                    <button type="submit" class="submit-btn">Request Consultation</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+<div id="imageModal" class="image-modal">
+    <span class="close-image-modal">&times;</span>
+    <img class="modal-content-img" id="modalImage">
+    <div id="caption" class="modal-caption"></div>
+</div>
+    
+</main>
+
+<%- include('partials/footer') %>

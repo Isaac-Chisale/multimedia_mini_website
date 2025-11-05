@@ -1,0 +1,333 @@
+<%- include('partials/header') %>
+<main>
+
+    <header>
+        <div class="logo">Cake Fountain</div>
+        <p>Celebrate your special day with our delicious birthday cakes!</p>
+    </header>
+    
+    <nav>
+        <a href="/home">Home</a>
+        <a href="/wedding">Wedding Cakes</a>
+        <a href="/birthday" class="active">Birthday Cakes</a>
+        <a href="/anniversary">Anniversary Cakes</a>
+        <a href="/graduation">Graduation Cakes</a>
+        <a href="/babyShower">BabyShower Cakes</a>
+        <a href="/cupcakes" >Cupcakes</a>
+        <a href="/contact">Contact</a>
+    </nav>
+    
+    <div class="container">
+        <h1 class="page-title">Birthday Cakes</h1>
+        <p class="page-subtitle">Choose from our selection of beautifully designed birthday cakes for all ages</p>
+        
+        <!-- New Featured Cake Section -->
+        <section class="featured-cake">
+            <div class="featured-image" style="background-image: url('/images/cakes/categories/birthday/birthday6.jpg');"></div>
+            <div class="featured-content">
+                <h2>May's Special: Ultimate Birthday Surprise</h2>
+                <p>Our most popular birthday cake is a mouthwatering combination of vanilla and chocolate layers, filled with strawberry buttercream and decorated with rainbow sprinkles and edible gold accents. Perfect for making your celebration truly special!</p>
+                <span class="featured-price">From $55</span>
+                <button class="order-btn" data-cake="Ultimate Birthday Surprise" data-price="55">Order This Special Cake</button>
+            </div>
+        </section>
+        
+        <div class="filters">
+            <div class="filter-group">
+                <label for="flavor">Flavor:</label>
+                <select id="flavor">
+                    <option value="">All Flavors</option>
+                    <option value="chocolate">Chocolate</option>
+                    <option value="vanilla">Vanilla</option>
+                    <option value="strawberry">Strawberry</option>
+                    <option value="red-velvet">Red Velvet</option>
+                    <option value="lemon">Lemon</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="price">Price Range:</label>
+                <select id="price">
+                    <option value="">All Prices</option>
+                    <option value="under30">Under $30</option>
+                    <option value="30to50">$30 - $50</option>
+                    <option value="50to100">$50 - $100</option>
+                    <option value="over100">Over $100</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="size">Cake Size:</label>
+                <select id="size">
+                    <option value="">All Sizes</option>
+                    <option value="6inch">6 inch</option>
+                    <option value="8inch">8 inch</option>
+                    <option value="10inch">10 inch</option>
+                    <option value="12inch">12 inch</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="search">Search:</label>
+                <input type="text" id="search" placeholder="Search cakes...">
+            </div>
+        </div>
+        
+        <div class="cakes-grid" id="cakesGrid">
+            <!-- Birthday Cake Cards -->
+            <div class="cake-card">
+                <div class="ribbon ribbon-top-right"><span>BEST SELLER</span></div>
+                <div class="cake-image" style="background-image: url('/images/cakes/categories/birthday/birthday9.jpg');"></div>
+                <div class="cake-details">
+                    <h3>Chocolate Explosion</h3>
+                    <p class="cake-description">Rich chocolate cake with layers of fudge and chocolate ganache, topped with chocolate shavings.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">From $35</span>
+                        <span class="cake-flavor">Chocolate</span>
+                    </div>
+                    <button class="order-btn" data-cake="Chocolate Explosion" data-price="35">Order Now</button>
+                </div>
+            </div>
+            
+            <div class="cake-card">
+                <div class="cake-image" style="background-image: url('/images/cakes/categories/birthday/birthday1.jpg');"></div>
+                <div class="cake-details">
+                    <h3>Vanilla Dream</h3>
+                    <p class="cake-description">Light vanilla sponge with vanilla buttercream and fresh strawberry filling.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">From $30</span>
+                        <span class="cake-flavor">Vanilla</span>
+                    </div>
+                    <button class="order-btn" data-cake="Vanilla Dream" data-price="30">Order Now</button>
+                </div>
+            </div>
+            
+            <div class="cake-card float-animation">
+                <div class="ribbon ribbon-top-right"><span>KIDS FAVORITE</span></div>
+                <div class="cake-image" style="background-image: url('/images/cakes/categories/birthday/birthday8.jpg');"></div>
+                <div class="cake-details">
+                    <h3>Rainbow Sprinkle</h3>
+                    <p class="cake-description">Fun vanilla cake with rainbow sprinkles throughout and colorful buttercream.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">From $40</span>
+                        <span class="cake-flavor">Vanilla</span>
+                    </div>
+                    <button class="order-btn" data-cake="Rainbow Sprinkle" data-price="40">Order Now</button>
+                </div>
+            </div>
+            
+            <div class="cake-card">
+                <div class="cake-image" style="background-image: url('/images/cakes/categories/birthday/birthday11.jpg');"></div>
+                <div class="cake-details">
+                    <h3>Red Velvet Delight</h3>
+                    <p class="cake-description">Classic red velvet cake with cream cheese frosting and decorative piping.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">From $45</span>
+                        <span class="cake-flavor">Red Velvet</span>
+                    </div>
+                    <button class="order-btn" data-cake="Red Velvet Delight" data-price="45">Order Now</button>
+                </div>
+            </div>
+            
+            <div class="cake-card">
+                <div class="cake-image" style="background-image: url('/images/cakes/categories/birthday/birthday10.jpg');"></div>
+                <div class="cake-details">
+                    <h3>Strawberry Shortcake</h3>
+                    <p class="cake-description">Layers of vanilla cake with fresh strawberries and whipped cream.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">From $38</span>
+                        <span class="cake-flavor">Strawberry</span>
+                    </div>
+                    <button class="order-btn" data-cake="Strawberry Shortcake" data-price="38">Order Now</button>
+                </div>
+            </div>
+            
+            <div class="cake-card">
+                <div class="cake-image" style="background-image: url('/images/cakes/categories/birthday/birthday3.jpg');"></div>
+                <div class="cake-details">
+                    <h3>Lemon Berry Bliss</h3>
+                    <p class="cake-description">Zesty lemon cake with mixed berry filling and lemon glaze.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">From $42</span>
+                        <span class="cake-flavor">Lemon</span>
+                    </div>
+                    <button class="order-btn" data-cake="Lemon Berry Bliss" data-price="42">Order Now</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- New Popular Combinations Section -->
+        <section class="combinations">
+            <h2>Popular Flavor Combinations</h2>
+            <div class="combo-grid">
+                <div class="combo-card">
+                    <div class="combo-icon">🍓</div>
+                    <h3 class="combo-title">Strawberry & Vanilla</h3>
+                    <p>A classic combination that's perfect for spring celebrations.</p>
+                </div>
+                <div class="combo-card">
+                    <div class="combo-icon">🍫</div>
+                    <h3 class="combo-title">Chocolate & Raspberry</h3>
+                    <p>Rich chocolate enhanced with tangy raspberry for a balanced flavor.</p>
+                </div>
+                <div class="combo-card">
+                    <div class="combo-icon">🍋</div>
+                    <h3 class="combo-title">Lemon & Blueberry</h3>
+                    <p>Refreshing citrus pairs perfectly with sweet blueberries.</p>
+                </div>
+                <div class="combo-card">
+                    <div class="combo-icon">🧁</div>
+                    <h3 class="combo-title">Red Velvet & Cream Cheese</h3>
+                    <p>The ultimate indulgent pairing that never goes out of style.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- New Testimonials Section -->
+        <section class="testimonials">
+            <h2>What Our Customers Say</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">The Rainbow Sprinkle cake was perfect for my daughter's 7th birthday! Everyone loved how colorful and delicious it was.</p>
+                    <p class="testimonial-author">- Sarah M.</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">I ordered the Chocolate Explosion for my husband's birthday and it was a huge hit! The delivery was on time and the cake looked exactly like the pictures.</p>
+                    <p class="testimonial-author">- Michael T.</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">The Lemon Berry Bliss cake was so refreshing and not too sweet. Perfect for our summer birthday party!</p>
+                    <p class="testimonial-author">- Jennifer K.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeOrderModal">&times;</span>
+            <h2>Order Your Birthday Cake</h2>
+            
+            <form id="orderForm" class="order-form">
+                <div class="form-group">
+                    <label for="cakeSelect">Selected Cake:</label>
+                    <input type="text" id="cakeSelect" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cakePrice">Price:</label>
+                    <input type="text" id="cakePrice" readonly>
+                </div>
+                
+                <!-- Include all your other form fields here -->
+                <!-- Make sure all IDs match what's referenced in JavaScript -->
+                <div class="form-group">
+                    <label for="cakePrice">Price:</label>
+                    <input type="text" id="cakePrice" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerName">Your Name:</label>
+                    <input type="text" id="customerName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerEmail">Email:</label>
+                    <input type="email" id="customerEmail" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerPhone">Phone:</label>
+                    <input type="tel" id="customerPhone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="deliveryDate">Delivery Date:</label>
+                    <input type="date" id="deliveryDate" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cakeSize">Cake Size:</label>
+                    <select id="cakeSize" required>
+                        <option value="">Select Size</option>
+                        <option value="6inch">6 inch (serves 8-10)</option>
+                        <option value="8inch">8 inch (serves 12-16)</option>
+                        <option value="10inch">10 inch (serves 20-25)</option>
+                        <option value="12inch">12 inch (serves 30-40)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customFlavor">Flavor Modification (Optional):</label>
+                    <select id="customFlavor">
+                        <option value="">Standard Recipe</option>
+                        <option value="chocolate">Chocolate</option>
+                        <option value="vanilla">Vanilla</option>
+                        <option value="strawberry">Strawberry</option>
+                        <option value="red-velvet">Red Velvet</option>
+                        <option value="lemon">Lemon</option>
+                    </select>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="messageText">Message on Cake:</label>
+                    <input type="text" id="messageText" placeholder="e.g., Happy Birthday John!">
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="specialInstructions">Special Instructions:</label>
+                    <textarea id="specialInstructions" placeholder="Any allergies or special requests?"></textarea>
+                </div>
+                <div class="form-group full-width">
+                    <button type="submit" class="submit-btn">Complete Order</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div class="form-group full-width">
+        <div class="order-summary">
+            <h3>Order Summary</h3>
+            <div class="summary-item">
+                <span>Selected Cake:</span>
+                <span id="summaryName"></span>
+            </div>
+            <div class="summary-item">
+                <span>Size:</span>
+                <span id="summarySize"></span>
+            </div>
+            <div class="summary-item">
+                <span>Custom Flavor:</span>
+                <span id="summaryFlavor"></span>
+            </div>
+            <div class="summary-item">
+                <span>Delivery Date:</span>
+                <span id="summaryDate"></span>
+            </div>
+            <div class="summary-item total">
+                <span>Total Price:</span>
+                <span id="summaryPrice"></span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="form-group full-width">
+        <button type="submit" class="submit-btn">Complete Order</button>
+    </div>
+</form>
+</div>
+
+ <!-- Order Form Modal -->
+ 
+</div>
+
+<!-- Image Modal -->
+<div id="imageModal" class="image-modal">
+    <span class="close-image-modal">&times;</span>
+    <img class="modal-content-img" id="modalImage">
+    <div id="caption" class="modal-caption"></div>
+</div>
+
+</main>
+
+<%- include('partials/footer') %>

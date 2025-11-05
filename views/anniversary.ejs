@@ -1,0 +1,359 @@
+<%- include('partials/header') %>
+<main>
+
+    <header>
+        <div class="logo">Cake Fountain</div>
+        <p>Celebrate years of love with our special anniversary cakes!</p>
+    </header>
+    
+    <nav>
+        <a href="/">Home</a>
+        <a href="/wedding">Wedding Cakes</a>
+        <a href="/birthday">Birthday Cakes</a>
+        <a href="/anniversary" class="active">Anniversary Cakes</a>
+        <a href="/graduation">Graduation Cakes</a>
+        <a href="/babyShower">BabyShower Cakes</a>
+        <a href="/cupcakes">Cupcakes</a>
+        <a href="/contact">Contact</a>
+    </nav>
+    
+    <div class="container">
+        <h1 class="page-title">Anniversary Cakes</h1>
+        <p class="page-subtitle">Celebrate your years together with a cake as special as your journey</p>
+        
+        <!-- Featured Cake Section -->
+        <section class="featured-cake">
+            <div class="featured-image" style="background-image: url('/images/cakes/categories/anniversary/anni6.jpg');"></div>
+            <div class="featured-content">
+                <h2>May's Special: Golden Celebration</h2>
+                <p>Our featured anniversary cake honors milestone celebrations with two tiers of rich vanilla cake filled with champagne mousse and fresh strawberries. Adorned with edible gold leaf and personalized with your anniversary year, this elegant creation is perfect for marking your special milestone.</p>
+                <span class="featured-price">From $85</span>
+                <button class="order-btn" data-cake="Golden Celebration" data-price="85">Order This Special Cake</button>
+            </div>
+        </section>
+        
+        <div class="filters">
+            <div class="filter-group">
+                <label for="flavor">Flavor:</label>
+                <select id="flavor">
+                    <option value="">All Flavors</option>
+                    <option value="vanilla">Vanilla</option>
+                    <option value="chocolate">Chocolate</option>
+                    <option value="red-velvet">Red Velvet</option>
+                    <option value="champagne">Champagne</option>
+                    <option value="coffee">Coffee</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="price">Price Range:</label>
+                <select id="price">
+                    <option value="">All Prices</option>
+                    <option value="under50">Under $50</option>
+                    <option value="50to100">$50 - $100</option>
+                    <option value="100to150">$100 - $150</option>
+                    <option value="over150">Over $150</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="milestone">Milestone:</label>
+                <select id="milestone">
+                    <option value="">All Anniversaries</option>
+                    <option value="first">1st (Paper)</option>
+                    <option value="fifth">5th (Wood)</option>
+                    <option value="tenth">10th (Tin)</option>
+                    <option value="twentyfifth">25th (Silver)</option>
+                    <option value="fiftieth">50th (Gold)</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="search">Search:</label>
+                <input type="text" id="search" placeholder="Search cakes...">
+            </div>
+        </div>
+        
+        <div class="cakes-grid" id="cakesGrid">
+            <!-- Anniversary Cake Cards -->
+            <div class="cake-card">
+                <div class="ribbon ribbon-top-right"><span>BEST SELLER</span></div>
+                <div class="cake-image" style="background-image: url('/images/cakes/categories/anniversary/anni5.jpg');"></div>
+                <div class="cake-details">
+                    <h3>Silver Memories</h3>
+                    <p class="cake-description">Elegant white chocolate cake with silver accents, perfect for celebrating 25 years of love and commitment.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">From $95</span>
+                        <span class="cake-flavor">Vanilla</span>
+                    </div>
+                    <button class="order-btn" data-cake="Silver Memories" data-price="95">Order Now</button>
+                </div>
+            </div>
+            
+            <div class="cake-card">
+                <div class="cake-image" style="background-image: url('/images/cakes/categories/anniversary/anni1.jpg');"></div>
+                <div class="cake-details">
+                    <h3>First Paper Anniversary</h3>
+                    <p class="cake-description">Delicate vanilla cake with edible paper decorations featuring your wedding date and first dance song lyrics.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">From $65</span>
+                        <span class="cake-flavor">Vanilla</span>
+                    </div>
+                    <button class="order-btn" data-cake="First Paper Anniversary" data-price="65">Order Now</button>
+                </div>
+            </div>
+            
+            <div class="cake-card float-animation">
+                <div class="ribbon ribbon-top-right"><span>ROMANTIC</span></div>
+                <div class="cake-image" style="background-image: url('/images/cakes/categories/anniversary/anni7.jpg');"></div>
+                <div class="cake-details">
+                    <h3>Ruby Romance</h3>
+                    <p class="cake-description">Rich red velvet cake with cream cheese frosting and raspberry filling, decorated with ruby-colored chocolate gems.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">From $75</span>
+                        <span class="cake-flavor">Red Velvet</span>
+                    </div>
+                    <button class="order-btn" data-cake="Ruby Romance" data-price="75">Order Now</button>
+                </div>
+            </div>
+            
+            <div class="cake-card">
+                <div class="cake-image" style="background-image: url('/images/cakes/categories/anniversary/anni3.jpg');"></div>
+                <div class="cake-details">
+                    <h3>Golden Years</h3>
+                    <p class="cake-description">Luxurious champagne cake with gold-dusted decorations and fresh berries, ideal for 50th anniversary celebrations.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">From $110</span>
+                        <span class="cake-flavor">Champagne</span>
+                    </div>
+                    <button class="order-btn" data-cake="Golden Years" data-price="110">Order Now</button>
+                </div>
+            </div>
+            
+            <div class="cake-card">
+                <div class="cake-image" style="background-image: url('/images/cakes/categories/anniversary/anni4.jpg');"></div>
+                <div class="cake-details">
+                    <h3>Chocolate Reminiscence</h3>
+                    <p class="cake-description">Decadent chocolate cake with chocolate mousse filling, decorated with a recreation of your wedding cake topper.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">From $80</span>
+                        <span class="cake-flavor">Chocolate</span>
+                    </div>
+                    <button class="order-btn" data-cake="Chocolate Reminiscence" data-price="80">Order Now</button>
+                </div>
+            </div>
+            
+            <div class="cake-card">
+                <div class="cake-image" style="background-image: url('/images/cakes/categories/anniversary/anni9.jpg');"></div>
+                <div class="cake-details">
+                    <h3>Tiramisu Toast</h3>
+                    <p class="cake-description">Coffee-infused cake with mascarpone cream layers and chocolate shavings, paired with a photo of your journey together.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">From $70</span>
+                        <span class="cake-flavor">Coffee</span>
+                    </div>
+                    <button class="order-btn" data-cake="Tiramisu Toast" data-price="70">Order Now</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Traditional Anniversary Materials Section -->
+        <section class="combinations">
+            <h2>Traditional Anniversary Materials</h2>
+            <div class="combo-grid">
+                <div class="combo-card">
+                    <div class="combo-icon">📄</div>
+                    <h3 class="combo-title">1st: Paper</h3>
+                    <p>We incorporate edible paper elements with handwritten vows or messages.</p>
+                </div>
+                <div class="combo-card">
+                    <div class="combo-icon">🪵</div>
+                    <h3 class="combo-title">5th: Wood</h3>
+                    <p>Wood-inspired textures and designs create a rustic, warm aesthetic.</p>
+                </div>
+                <div class="combo-card">
+                    <div class="combo-icon">✨</div>
+                    <h3 class="combo-title">25th: Silver</h3>
+                    <p>Elegant silver leaf accents and metallic details for this milestone year.</p>
+                </div>
+                <div class="combo-card">
+                    <div class="combo-icon">🏆</div>
+                    <h3 class="combo-title">50th: Gold</h3>
+                    <p>Luxurious gold details to celebrate half a century of love.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Testimonials Section -->
+        <section class="testimonials">
+            <h2>What Our Couples Say</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Our Silver Memories cake was just perfect for our 25th anniversary party. The design incorporated elements from our wedding cake, which was such a special touch!</p>
+                    <p class="testimonial-author">- Richard & Susan</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">The Ruby Romance cake was absolutely stunning for our 40th anniversary. Our guests were amazed by both the appearance and the delicious flavor.</p>
+                    <p class="testimonial-author">- David & Patricia</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">We ordered the First Paper Anniversary cake with lyrics from our first dance song. My husband was so touched he got emotional! Thank you for making our celebration so meaningful.</p>
+                    <p class="testimonial-author">- Jessica & Mark</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeOrderModal">&times;</span>
+            <h2>Order Your Anniversary Cake</h2>
+            
+            <form id="orderForm" class="order-form">
+                <div class="form-group">
+                    <label for="cakeSelect">Selected Cake:</label>
+                    <input type="text" id="cakeSelect" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cakePrice">Starting Price:</label>
+                    <input type="text" id="cakePrice" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerName">Your Name:</label>
+                    <input type="text" id="customerName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="partnerName">Partner's Name:</label>
+                    <input type="text" id="partnerName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerEmail">Email:</label>
+                    <input type="email" id="customerEmail" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerPhone">Phone:</label>
+                    <input type="tel" id="customerPhone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="anniversaryDate">Anniversary Date:</label>
+                    <input type="date" id="anniversaryDate" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="yearsMarried">Years Married:</label>
+                    <input type="number" id="yearsMarried" required min="1" placeholder="Enter number of years">
+                </div>
+                
+                <div class="form-group">
+                    <label for="guestCount">Number of Guests:</label>
+                    <input type="number" id="guestCount" required min="2" placeholder="Approximate guest count">
+                </div>
+                
+                <div class="form-group">
+                    <label for="cakeSize">Cake Size:</label>
+                    <select id="cakeSize" required>
+                        <option value="">Select Size</option>
+                        <option value="6inch">6 inch (serves 8-10)</option>
+                        <option value="8inch">8 inch (serves 12-16)</option>
+                        <option value="10inch">10 inch (serves 20-25)</option>
+                        <option value="2tier">2 tier (serves 30-40)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customFlavor">Cake Flavor:</label>
+                    <select id="customFlavor" required>
+                        <option value="">Select Flavor</option>
+                        <option value="vanilla">Vanilla</option>
+                        <option value="chocolate">Chocolate</option>
+                        <option value="red-velvet">Red Velvet</option>
+                        <option value="champagne">Champagne</option>
+                        <option value="coffee">Coffee</option>
+                        <option value="lemon">Lemon</option>
+                        <option value="carrot">Carrot</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="fillingFlavor">Filling:</label>
+                    <select id="fillingFlavor" required>
+                        <option value="">Select Filling</option>
+                        <option value="vanilla">Vanilla Buttercream</option>
+                        <option value="chocolate">Chocolate Ganache</option>
+                        <option value="strawberry">Strawberry</option>
+                        <option value="raspberry">Raspberry</option>
+                        <option value="lemon">Lemon Curd</option>
+                        <option value="caramel">Salted Caramel</option>
+                        <option value="champagne">Champagne Mousse</option>
+                    </select>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="messageText">Message on Cake:</label>
+                    <input type="text" id="messageText" placeholder="e.g., Happy 25th Anniversary John & Mary!">
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="photoUpload">Photo Reference (Optional):</label>
+                    <input type="file" id="photoUpload">
+                    <small>Upload a wedding photo or other image you'd like us to reference</small>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="specialInstructions">Special Instructions:</label>
+                    <textarea id="specialInstructions" placeholder="Any special memories you'd like incorporated, dietary requirements, or other requests?"></textarea>
+                </div>
+                
+                <div class="form-group full-width">
+                    <div class="order-summary">
+                        <h3>Order Summary</h3>
+                        <div class="summary-item">
+                            <span>Selected Cake:</span>
+                            <span id="summaryName"></span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Size:</span>
+                            <span id="summarySize"></span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Flavor:</span>
+                            <span id="summaryFlavor"></span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Anniversary Year:</span>
+                            <span id="summaryYear"></span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Message:</span>
+                            <span id="summaryMessage"></span>
+                        </div>
+                        <div class="summary-item total">
+                            <span>Total Price:</span>
+                            <span id="summaryPrice"></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group full-width">
+                    <button type="submit" class="submit-btn">Place Anniversary Order</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+<div id="imageModal" class="image-modal">
+    <span class="close-image-modal">&times;</span>
+    <img class="modal-content-img" id="modalImage">
+    <div id="caption" class="modal-caption"></div>
+</div>
+    
+</main>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,14 @@
+<%- include('partials/header', { 
+    title: typeof title !== 'undefined' ? title : 'Server Error',
+    css: ['/css/errors.css'] 
+  }) %>
+  
+  <main class="error-page">
+    <h1>500 - Server Error</h1>
+    <% if (typeof message !== 'undefined') { %>
+      <div class="error-message"><%= message %></div>
+    <% } %>
+    <a href="/" class="btn">Return Home</a>
+  </main>
+  
+  <%- include('partials/footer') %>

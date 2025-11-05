@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Test Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        h1 {
+            color: #333;
+        }
+        
+        .video-container {
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        video {
+            width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        
+        .debug-info {
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .debug-info pre {
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+        
+        button {
+            padding: 8px 16px;
+            background: #4a90e2;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        
+        button:hover {
+            background: #357ae8;
+        }
+    </style>
+</head>
+<body>
+    <h1>Video Test Page</h1>
+    
+    <div class="debug-info">
+        <h3>Video Test Controls</h3>
+        <button onclick="clearCache()">Clear Browser Cache</button>
+        <button onclick="reloadVideo()">Reload Video</button>
+        <button onclick="checkHeaders()">Check Headers</button>
+    </div>
+    
+    <div class="video-container">
+        <h3>Video Player</h3>
+        <video id="myVideo" controls>
+            <source src="/videos/wedding/wedding-cake-creation.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+    
+    <div class="debug-info">
+        <h3>Debug Information</h3>
+        <div id="debug-output">No debug information yet. Click "Check Headers" to inspect the response.</div>
+    </div>
+    
+    <script>
+        const video = document.getElementById('myVideo');
+        
+        video.addEventListener('error', (e) => {
+            const debugOutput = document.getElementById('debug-output');
+            debugOutput.innerHTML = `<p>Error loading video: ${e.target.error ? e.target.error.message : 'Unknown error'}</p>`;
+            console.error('Video error:', e);
+        });
+        
+        function clearCache() {
+            // Add cache-busting parameter to force a fresh request
+            const videoSrc = '/videos/wedding/wedding-cake-creation.mp4?cb=' + new Date().getTime();
+            video.src = videoSrc;
+            video.load();
+            
+            const debugOutput = document.getElementById('debug-output');
+            debugOutput.innerHTML = `<p>Cache cleared, video source updated to: ${videoSrc}</p>`;
+        }
+        
+        function reloadVideo() {
+            video.load();
+            const debugOutput = document.getElementById('debug-output');
+            debugOutput.innerHTML = '<p>Video reloaded</p>';
+        }
+        
+        function checkHeaders() {
+            const debugOutput = document.getElementById('debug-output');
+            debugOutput.innerHTML = '<p>Checking headers...</p>';
+            
+            // Add cache-busting parameter
+            const videoUrl = '/videos/wedding/wedding-cake-creation.mp4?check=' + new Date().getTime();
+            
+            fetch(videoUrl, { method: 'HEAD' })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! Status: ${response.status}`);
+                    }
+                    
+                    const headers = {};
+                    response.headers.forEach((value, name) => {
+                        headers[name] = value;
+                    });
+                    
+                    const contentType = headers['content-type'] || 'Not set';
+                    const acceptRanges = headers['accept-ranges'] || 'Not set';
+                    const contentLength = headers['content-length'] || 'Not set';
+                    
+                    let headerInfo = `
+                        <p><strong>Status:</strong> ${response.status} ${response.statusText}</p>
+                        <p><strong>Content-Type:</strong> ${contentType}</p>
+                        <p><strong>Accept-Ranges:</strong> ${acceptRanges}</p>
+                        <p><strong>Content-Length:</strong> ${contentLength}</p>
+                        <h4>All Headers:</h4>
+                        <pre>${JSON.stringify(headers, null, 2)}</pre>
+                    `;
+                    
+                    // Check if the content type is correct for video
+                    if (contentType === 'video/mp4') {
+                        headerInfo += '<p style="color: green"><strong>✓ Content-Type is correct!</strong></p>';
+                    } else {
+                        headerInfo += '<p style="color: red"><strong>✗ Content-Type should be "video/mp4"!</strong></p>';
+                    }
+                    
+                    // Check if range requests are supported
+                    if (acceptRanges === 'bytes') {
+                        headerInfo += '<p style="color: green"><strong>✓ Range requests are supported!</strong></p>';
+                    } else {
+                        headerInfo += '<p style="color: red"><strong>✗ Range requests should be supported!</strong></p>';
+                    }
+                    
+                    debugOutput.innerHTML = headerInfo;
+                })
+                .catch(error => {
+                    debugOutput.innerHTML = `<p style="color: red">Error checking headers: ${error.message}</p>`;
+                });
+        }
+    </script>
+</body>
+</html>

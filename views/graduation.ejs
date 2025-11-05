@@ -1,0 +1,372 @@
+<%- include('partials/header') %>
+<main>
+
+    <header>
+        <div class="logo">Cake Fountain</div>
+        <p>Celebrate your academic achievements with our custom graduation cakes!</p>
+    </header>
+    
+    <nav>
+        <a href="/">Home</a>
+        <a href="/wedding">Wedding Cakes</a>
+        <a href="/birthday">Birthday Cakes</a>
+        <a href="/anniversary">Anniversary Cakes</a>
+        <a href="/graduation" class="active">Graduation Cakes</a>
+        <a href="/babyShower">BabyShower Cakes</a>
+        <a href="/cupcakes">Cupcakes</a>
+        <a href="/contact">Contact</a>
+    </nav>
+    
+    <div class="container">
+        <h1 class="page-title">Graduation Cakes</h1>
+        <p class="page-subtitle">Custom graduation cakes designed to celebrate your academic accomplishments</p>
+        
+        <!-- Featured Cake Section -->
+        <section class="featured-cake">
+            <div class="featured-image" style="background-image: url('/images/cakes/categories/graduation/grad3.jpg');"></div>
+            <div class="featured-content">
+                <h2>May's Special: Scholar's Achievement</h2>
+                <p>Our most sought-after graduation cake features three tiers of rich vanilla bean cake with chocolate ganache, adorned with edible graduation caps, diplomas, and your school colors. This celebratory masterpiece will be the highlight of your graduation party.</p>
+                <span class="featured-price">From $120</span>
+                <button class="order-btn" data-cake="Scholar's Achievement" data-price="120">Order This Special Cake</button>
+            </div>
+        </section>
+        
+        <div class="filters">
+            <div class="filter-group">
+                <label for="flavor">Flavor:</label>
+                <select id="flavor">
+                    <option value="">All Flavors</option>
+                    <option value="vanilla">Vanilla</option>
+                    <option value="chocolate">Chocolate</option>
+                    <option value="redvelvet">Red Velvet</option>
+                    <option value="lemon">Lemon</option>
+                    <option value="funfetti">Funfetti</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="price">Price Range:</label>
+                <select id="price">
+                    <option value="">All Prices</option>
+                    <option value="under75">Under $75</option>
+                    <option value="75to150">$75 - $150</option>
+                    <option value="150to250">$150 - $250</option>
+                    <option value="over250">Over $250</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="education">Education Level:</label>
+                <select id="education">
+                    <option value="">All Levels</option>
+                    <option value="highschool">High School</option>
+                    <option value="college">College</option>
+                    <option value="masters">Masters</option>
+                    <option value="doctorate">Doctorate</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="search">Search:</label>
+                <input type="text" id="search" placeholder="Search cakes...">
+            </div>
+        </div>
+        
+        <div class="cakes-grid" id="cakesGrid">
+            <!-- Graduation Cake Cards -->
+            <div class="cake-card">
+                <div class="ribbon ribbon-top-right"><span>BEST SELLER</span></div>
+                <div class="cake-image" style="background-image: url('/images/cakes/categories/graduation/grad10.jpg');"></div>
+                <div class="cake-details">
+                    <h3>Cap & Diploma</h3>
+                    <p class="cake-description">Two-tier vanilla cake with buttercream frosting featuring an edible graduation cap and diploma, customized with your school colors.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">From $95</span>
+                        <span class="cake-flavor">Vanilla</span>
+                    </div>
+                    <button class="order-btn" data-cake="Cap & Diploma" data-price="95">Order Now</button>
+                </div>
+            </div>
+            
+            <div class="cake-card">
+                <div class="cake-image" style="background-image: url('/images/cakes/categories/graduation/grad5.jpg');"></div>
+                <div class="cake-details">
+                    <h3>Book of Knowledge</h3>
+                    <p class="cake-description">Shaped cake resembling an open book with edible pages and your personalized graduation message written in icing.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">From $85</span>
+                        <span class="cake-flavor">Chocolate</span>
+                    </div>
+                    <button class="order-btn" data-cake="Book of Knowledge" data-price="85">Order Now</button>
+                </div>
+            </div>
+            
+            <div class="cake-card float-animation">
+                <div class="ribbon ribbon-top-right"><span>TRENDING</span></div>
+                <div class="cake-image" style="background-image: url('/images/cakes/categories/graduation/grad11.jpg');"></div>
+                <div class="cake-details">
+                    <h3>Class Pride</h3>
+                    <p class="cake-description">Vibrant cake decorated with your graduation year, school mascot, and custom tassel colors for the ultimate school spirit celebration.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">From $110</span>
+                        <span class="cake-flavor">Funfetti</span>
+                    </div>
+                    <button class="order-btn" data-cake="Class Pride" data-price="110">Order Now</button>
+                </div>
+            </div>
+            
+            <div class="cake-card">
+                <div class="cake-image" style="background-image: url('/images/cakes/categories/graduation/grad7.jpg');"></div>
+                <div class="cake-details">
+                    <h3>Scholar's Celebration</h3>
+                    <p class="cake-description">Rich red velvet cake with cream cheese frosting adorned with edible gold medals, stars, and academic symbols perfect for honors graduates.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">From $125</span>
+                        <span class="cake-flavor">Red Velvet</span>
+                    </div>
+                    <button class="order-btn" data-cake="Scholar's Celebration" data-price="125">Order Now</button>
+                </div>
+            </div>
+            
+            <div class="cake-card">
+                <div class="cake-image" style="background-image: url('/images/cakes/categories/graduation/grad12.jpg');"></div>
+                <div class="cake-details">
+                    <h3>Future Pathways</h3>
+                    <p class="cake-description">Lemon cake with raspberry filling featuring career-themed decorations representing your future profession or graduate field.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">From $105</span>
+                        <span class="cake-flavor">Lemon</span>
+                    </div>
+                    <button class="order-btn" data-cake="Future Pathways" data-price="105">Order Now</button>
+                </div>
+            </div>
+            
+            <div class="cake-card">
+                <div class="cake-image" style="background-image: url('/images/cakes/categories/graduation/grad9.jpg');"></div>
+                <div class="cake-details">
+                    <h3>Doctoral Achievement</h3>
+                    <p class="cake-description">Premium tiered cake featuring detailed fondant academic regalia, doctoral hood colors, and graduation stole elements.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">From $175</span>
+                        <span class="cake-flavor">Vanilla</span>
+                    </div>
+                    <button class="order-btn" data-cake="Doctoral Achievement" data-price="175">Order Now</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Popular Combinations Section -->
+        <section class="combinations">
+            <h2>Popular Flavor Combinations</h2>
+            <div class="combo-grid">
+                <div class="combo-card">
+                    <div class="combo-icon">🎓</div>
+                    <h3 class="combo-title">Vanilla & Chocolate</h3>
+                    <p>A classic combination that satisfies everyone at your graduation celebration.</p>
+                </div>
+                <div class="combo-card">
+                    <div class="combo-icon">📚</div>
+                    <h3 class="combo-title">Red Velvet & Cream Cheese</h3>
+                    <p>A rich and sophisticated flavor profile perfect for marking academic achievements.</p>
+                </div>
+                <div class="combo-card">
+                    <div class="combo-icon">🎉</div>
+                    <h3 class="combo-title">Funfetti & Vanilla</h3>
+                    <p>A fun and celebratory combination that brings festivity to your graduation party.</p>
+                </div>
+                <div class="combo-card">
+                    <div class="combo-icon">🍋</div>
+                    <h3 class="combo-title">Lemon & Blueberry</h3>
+                    <p>A refreshing and bright pairing ideal for spring and summer graduation ceremonies.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Testimonials Section -->
+        <section class="testimonials">
+            <h2>What Our Graduates Say</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">My Cap & Diploma cake was the highlight of my graduation party! Everyone took photos with it before we even cut into it, and it tasted as amazing as it looked.</p>
+                    <p class="testimonial-author">- Megan, Class of 2024</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">The Class Pride cake perfectly captured my school spirit! The attention to detail with our mascot and colors made it a perfect centerpiece for my celebration.</p>
+                    <p class="testimonial-author">- Jordan, MBA Graduate</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">As a PhD graduate, I wanted something special, and the Doctoral Achievement cake exceeded my expectations. The fondant replicas of my academic regalia were incredibly detailed!</p>
+                    <p class="testimonial-author">- Dr. Williams, PhD</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeOrderModal">&times;</span>
+            <h2>Order Your Graduation Cake</h2>
+            
+            <form id="orderForm" class="order-form">
+                <div class="form-group">
+                    <label for="cakeSelect">Selected Cake:</label>
+                    <input type="text" id="cakeSelect" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cakePrice">Starting Price:</label>
+                    <input type="text" id="cakePrice" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerName">Graduate's Name:</label>
+                    <input type="text" id="customerName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerEmail">Email:</label>
+                    <input type="email" id="customerEmail" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerPhone">Phone:</label>
+                    <input type="tel" id="customerPhone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="graduationDate">Graduation Date:</label>
+                    <input type="date" id="graduationDate" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="celebrationDate">Celebration Date:</label>
+                    <input type="date" id="celebrationDate" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="guestCount">Number of Guests:</label>
+                    <input type="number" id="guestCount" required min="5" step="5" placeholder="Approximate guest count">
+                </div>
+                
+                <div class="form-group">
+                    <label for="educationLevel">Education Level:</label>
+                    <select id="educationLevel" required>
+                        <option value="">Select Level</option>
+                        <option value="highschool">High School</option>
+                        <option value="associate">Associate's Degree</option>
+                        <option value="bachelor">Bachelor's Degree</option>
+                        <option value="master">Master's Degree</option>
+                        <option value="doctorate">Doctorate/PhD</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="schoolName">School/University Name:</label>
+                    <input type="text" id="schoolName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="schoolColors">School Colors:</label>
+                    <input type="text" id="schoolColors" placeholder="e.g., Blue and Gold">
+                </div>
+                
+                <div class="form-group">
+                    <label for="customFlavor">Cake Flavors:</label>
+                    <select id="customFlavor" required>
+                        <option value="">Select Flavor</option>
+                        <option value="vanilla">Vanilla Bean</option>
+                        <option value="chocolate">Rich Chocolate</option>
+                        <option value="redvelvet">Red Velvet</option>
+                        <option value="lemon">Lemon</option>
+                        <option value="funfetti">Funfetti</option>
+                        <option value="carrot">Carrot</option>
+                        <option value="marble">Marble</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="fillingFlavor">Filling Options:</label>
+                    <select id="fillingFlavor" required>
+                        <option value="">Select Filling</option>
+                        <option value="vanilla">Vanilla Buttercream</option>
+                        <option value="chocolate">Chocolate Ganache</option>
+                        <option value="strawberry">Strawberry</option>
+                        <option value="raspberry">Raspberry</option>
+                        <option value="lemon">Lemon Curd</option>
+                        <option value="cream_cheese">Cream Cheese</option>
+                        <option value="cookies">Cookies and Cream</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cakeSize">Cake Size:</label>
+                    <select id="cakeSize" required>
+                        <option value="">Select Size</option>
+                        <option value="small">Small (serves 8-10)</option>
+                        <option value="medium">Medium (serves 15-20)</option>
+                        <option value="large">Large (serves 25-30)</option>
+                        <option value="sheet">Sheet Cake (serves 40-50)</option>
+                        <option value="tiered">Tiered (serves 50+)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="designDescription">Design Details:</label>
+                    <textarea id="designDescription" placeholder="Describe your desired cake design, graduation-themed elements, personalized messages, and any special details you'd like to include..."></textarea>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="specialInstructions">Special Instructions:</label>
+                    <textarea id="specialInstructions" placeholder="Any dietary requirements, allergen information, or special requests?"></textarea>
+                </div>
+                
+                <div class="form-group full-width">
+                    <div class="order-summary">
+                        <h3>Order Summary</h3>
+                        <div class="summary-item">
+                            <span>Selected Cake Style:</span>
+                            <span id="summaryName"></span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Size:</span>
+                            <span id="summarySize"></span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Flavor:</span>
+                            <span id="summaryFlavor"></span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Education Level:</span>
+                            <span id="summaryEducation"></span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Guest Count:</span>
+                            <span id="summaryGuests"></span>
+                        </div>
+                        <div class="summary-item total">
+                            <span>Estimated Price:</span>
+                            <span id="summaryPrice"></span>
+                        </div>
+                        <p class="summary-note">*Final price will be confirmed after consultation</p>
+                    </div>
+                </div>
+                
+                <div class="form-group full-width">
+                    <button type="submit" class="submit-btn">Request Consultation</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- Image Modal -->
+<div id="imageModal" class="image-modal">
+    <span class="close-image-modal">&times;</span>
+    <img class="modal-content-img" id="modalImage">
+    <div id="caption" class="modal-caption"></div>
+</div>
+    
+</main>
+
+<%- include('partials/footer') %>

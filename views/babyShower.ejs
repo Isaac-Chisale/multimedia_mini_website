@@ -1,0 +1,371 @@
+<%- include('partials/header') %>
+<main>
+
+    <header>
+        <div class="logo">Cake Fountain</div>
+        <p>Celebrate new life with our adorable and delicious baby shower cakes!</p>
+    </header>
+    
+    <nav>
+        <a href="/">Home</a>
+        <a href="/wedding">Wedding Cakes</a>
+        <a href="/birthday">Birthday Cakes</a>
+        <a href="/anniversary">Anniversary Cakes</a>
+        <a href="/graduation">Graduation Cakes</a>
+        <a href="/babyshower" class="active">Baby Shower Cakes</a>
+        <a href="/cupcakes">Cupcakes</a>
+        <a href="/contact">Contact</a>
+    </nav>
+    
+    <div class="container">
+        <h1 class="page-title">Baby Shower Cakes</h1>
+        <p class="page-subtitle">Adorable baby shower cakes designed to make your celebration truly special</p>
+        
+        <!-- Featured Cake Section -->
+        <section class="featured-cake">
+            <div class="featured-image" style="background-image: url('/images/cakes/categories/babyshower/babyshower2.jpg');"></div>
+            <div class="featured-content">
+                <h2>May's Special: Sweet Dreams Baby</h2>
+                <p>Our most sought-after baby shower cake features two tiers of vanilla bean cake with strawberry buttercream, adorned with hand-crafted fondant stars, clouds, and a dreaming baby topper. This adorable masterpiece will be the centerpiece of your celebration.</p>
+                <span class="featured-price">From $180</span>
+                <button class="order-btn" data-cake="Sweet Dreams Baby" data-price="180">Order This Special Cake</button>
+            </div>
+        </section>
+        
+        <div class="filters">
+            <div class="filter-group">
+                <label for="flavor">Flavor:</label>
+                <select id="flavor">
+                    <option value="">All Flavors</option>
+                    <option value="vanilla">Vanilla</option>
+                    <option value="chocolate">Chocolate</option>
+                    <option value="funfetti">Funfetti</option>
+                    <option value="lemon">Lemon</option>
+                    <option value="strawberry">Strawberry</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="price">Price Range:</label>
+                <select id="price">
+                    <option value="">All Prices</option>
+                    <option value="under100">Under $100</option>
+                    <option value="100to200">$100 - $200</option>
+                    <option value="200to300">$200 - $300</option>
+                    <option value="over300">Over $300</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="tiers">Tiers:</label>
+                <select id="tiers">
+                    <option value="">All Sizes</option>
+                    <option value="1tier">1 Tier</option>
+                    <option value="2tier">2 Tiers</option>
+                    <option value="3tier">3 Tiers</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="search">Search:</label>
+                <input type="text" id="search" placeholder="Search cakes...">
+            </div>
+        </div>
+        
+        <div class="cakes-grid" id="cakesGrid">
+            <!-- Baby Shower Cake Cards -->
+            <div class="cake-card">
+                <div class="ribbon ribbon-top-right"><span>BEST SELLER</span></div>
+                <div class="cake-image" style="background-image: url('/images/cakes/categories/babyshower/babyshower1.jpg');"></div>
+                <div class="cake-details">
+                    <h3>Oh Baby Blue</h3>
+                    <p class="cake-description">Single-tier vanilla cake with blue ombré buttercream and adorable baby blocks and teddy bear decorations.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">From $120</span>
+                        <span class="cake-flavor">Vanilla</span>
+                    </div>
+                    <button class="order-btn" data-cake="Oh Baby Blue" data-price="120">Order Now</button>
+                </div>
+            </div>
+            
+            <div class="cake-card">
+                <div class="cake-image" style="background-image: url('/images/cakes/categories/babyShower/babyshower4.jpg');"></div>
+                <div class="cake-details">
+                    <h3>Pink Ruffles</h3>
+                    <p class="cake-description">Delicate strawberry cake with pink buttercream ruffles and a fondant baby shoe topper.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">From $135</span>
+                        <span class="cake-flavor">Strawberry</span>
+                    </div>
+                    <button class="order-btn" data-cake="Pink Ruffles" data-price="135">Order Now</button>
+                </div>
+            </div>
+            
+            <div class="cake-card float-animation">
+                <div class="ribbon ribbon-top-right"><span>TRENDING</span></div>
+                <div class="cake-image" style="background-image: url('/images/cakes/categories/babyShower/babyshower7.jpg');"></div>
+                <div class="cake-details">
+                    <h3>Gender Reveal</h3>
+                    <p class="cake-description">Fun cake that reveals pink or blue when cut! Covered in neutral colors with question mark decorations.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">From $150</span>
+                        <span class="cake-flavor">Funfetti</span>
+                    </div>
+                    <button class="order-btn" data-cake="Gender Reveal" data-price="150">Order Now</button>
+                </div>
+            </div>
+            
+            <div class="cake-card">
+                <div class="cake-image" style="background-image: url('/images/cakes/categories/babyshower/babyshower6.jpg');"></div>
+                <div class="cake-details">
+                    <h3>Woodland Baby</h3>
+                    <p class="cake-description">Chocolate cake with cream cheese frosting, decorated with forest animals and woodland theme elements.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">From $145</span>
+                        <span class="cake-flavor">Chocolate</span>
+                    </div>
+                    <button class="order-btn" data-cake="Woodland Baby" data-price="145">Order Now</button>
+                </div>
+            </div>
+            
+            <div class="cake-card">
+                <div class="cake-image" style="background-image: url('/images/cakes/categories/babyshower/babyshower5.jpg');"></div>
+                <div class="cake-details">
+                    <h3>Twinkle Twinkle</h3>
+                    <p class="cake-description">Two-tier lemon cake with vanilla buttercream, decorated with stars, moon, and cloud motifs in pastel colors.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">From $165</span>
+                        <span class="cake-flavor">Lemon</span>
+                    </div>
+                    <button class="order-btn" data-cake="Twinkle Twinkle" data-price="165">Order Now</button>
+                </div>
+            </div>
+            
+            <div class="cake-card">
+                <div class="cake-image" style="background-image: url('/images/cakes/categories/babyshower/babyshower7.jpg');"></div>
+                <div class="cake-details">
+                    <h3>Baby Safari</h3>
+                    <p class="cake-description">Vanilla cake with chocolate filling, adorned with cute jungle animals perfect for a safari-themed shower.</p>
+                    <div class="cake-meta">
+                        <span class="cake-price">From $140</span>
+                        <span class="cake-flavor">Vanilla</span>
+                    </div>
+                    <button class="order-btn" data-cake="Baby Safari" data-price="140">Order Now</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Popular Combinations Section -->
+        <section class="combinations">
+            <h2>Popular Baby Shower Themes</h2>
+            <div class="combo-grid">
+                <div class="combo-card">
+                    <div class="combo-icon">🌙</div>
+                    <h3 class="combo-title">Twinkle Little Star</h3>
+                    <p>A dreamy theme with stars, moons, and clouds in soft pastel colors.</p>
+                </div>
+                <div class="combo-card">
+                    <div class="combo-icon">🧸</div>
+                    <h3 class="combo-title">Teddy Bear Picnic</h3>
+                    <p>Adorable teddy bears and picnic elements for a sweet celebration.</p>
+                </div>
+                <div class="combo-card">
+                    <div class="combo-icon">🦒</div>
+                    <h3 class="combo-title">Jungle Safari</h3>
+                    <p>Cute jungle animals and safari elements for an adventurous theme.</p>
+                </div>
+                <div class="combo-card">
+                    <div class="combo-icon">❓</div>
+                    <h3 class="combo-title">Gender Reveal</h3>
+                    <p>Exciting pink and blue combinations for that special moment of revelation.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Testimonials Section -->
+        <section class="testimonials">
+            <h2>What Our Clients Say</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">Our Gender Reveal cake was absolutely perfect! The moment we cut into it and saw the blue inside was unforgettable, and everyone loved the taste!</p>
+                    <p class="testimonial-author">- Sarah & Michael</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">The Twinkle Twinkle cake was so beautiful for our nighttime-themed baby shower. The star details were incredible and it tasted amazing!</p>
+                    <p class="testimonial-author">- Jessica B.</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">We chose the Woodland Baby cake for our forest-themed shower and it was absolutely adorable! The little animals were so detailed and cute.</p>
+                    <p class="testimonial-author">- Emma & David</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeOrderModal">&times;</span>
+            <h2>Order Your Baby Shower Cake</h2>
+            
+            <form id="orderForm" class="order-form">
+                <div class="form-group">
+                    <label for="cakeSelect">Selected Cake:</label>
+                    <input type="text" id="cakeSelect" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cakePrice">Starting Price:</label>
+                    <input type="text" id="cakePrice" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerName">Your Name:</label>
+                    <input type="text" id="customerName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="parentName">Parent-to-be Name(s):</label>
+                    <input type="text" id="parentName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerEmail">Email:</label>
+                    <input type="email" id="customerEmail" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerPhone">Phone:</label>
+                    <input type="tel" id="customerPhone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="showerDate">Baby Shower Date:</label>
+                    <input type="date" id="showerDate" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="guestCount">Number of Guests:</label>
+                    <input type="number" id="guestCount" required min="5" step="5" placeholder="Approximate guest count">
+                </div>
+                
+                <div class="form-group">
+                    <label for="cakeTiers">Number of Tiers:</label>
+                    <select id="cakeTiers" required>
+                        <option value="">Select Tiers</option>
+                        <option value="1tier">1 Tier (serves up to 20)</option>
+                        <option value="2tier">2 Tiers (serves 20-40)</option>
+                        <option value="3tier">3 Tiers (serves 40-60)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="babyGender">Baby Gender (if known/sharing):</label>
+                    <select id="babyGender">
+                        <option value="">Select</option>
+                        <option value="boy">Boy</option>
+                        <option value="girl">Girl</option>
+                        <option value="surprise">Surprise/Not Sharing</option>
+                        <option value="twins-bg">Twins (Boy/Girl)</option>
+                        <option value="twins-bb">Twins (Boys)</option>
+                        <option value="twins-gg">Twins (Girls)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customFlavor">Cake Flavors:</label>
+                    <select id="customFlavor" multiple>
+                        <option value="vanilla">Vanilla Bean</option>
+                        <option value="chocolate">Chocolate</option>
+                        <option value="funfetti">Funfetti</option>
+                        <option value="lemon">Lemon</option>
+                        <option value="strawberry">Strawberry</option>
+                        <option value="redvelvet">Red Velvet</option>
+                    </select>
+                    <small>Hold Ctrl/Cmd to select multiple flavors for different tiers</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="fillingFlavor">Filling Options:</label>
+                    <select id="fillingFlavor" multiple>
+                        <option value="vanilla">Vanilla Buttercream</option>
+                        <option value="chocolate">Chocolate Ganache</option>
+                        <option value="strawberry">Strawberry</option>
+                        <option value="raspberry">Raspberry</option>
+                        <option value="lemon">Lemon Curd</option>
+                        <option value="cream-cheese">Cream Cheese</option>
+                    </select>
+                    <small>Hold Ctrl/Cmd to select multiple fillings for different tiers</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cakeTheme">Baby Shower Theme:</label>
+                    <select id="cakeTheme">
+                        <option value="">Select Theme</option>
+                        <option value="twinkle">Twinkle Little Star</option>
+                        <option value="teddy">Teddy Bear</option>
+                        <option value="safari">Safari/Jungle</option>
+                        <option value="gender-reveal">Gender Reveal</option>
+                        <option value="floral">Floral</option>
+                        <option value="nautical">Nautical</option>
+                        <option value="custom">Custom Theme</option>
+                    </select>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="designDescription">Design Details:</label>
+                    <textarea id="designDescription" placeholder="Describe your desired cake design, color scheme, and any special details you'd like to include..."></textarea>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="specialInstructions">Special Instructions:</label>
+                    <textarea id="specialInstructions" placeholder="Any dietary requirements, allergen information, or special requests?"></textarea>
+                </div>
+                
+                <div class="form-group full-width">
+                    <div class="order-summary">
+                        <h3>Order Summary</h3>
+                        <div class="summary-item">
+                            <span>Selected Cake Style:</span>
+                            <span id="summaryName"></span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Tiers:</span>
+                            <span id="summaryTiers"></span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Flavors:</span>
+                            <span id="summaryFlavor"></span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Baby Shower Date:</span>
+                            <span id="summaryDate"></span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Guest Count:</span>
+                            <span id="summaryGuests"></span>
+                        </div>
+                        <div class="summary-item total">
+                            <span>Estimated Price:</span>
+                            <span id="summaryPrice"></span>
+                        </div>
+                        <p class="summary-note">*Final price will be confirmed after consultation</p>
+                    </div>
+                </div>
+                
+                <div class="form-group full-width">
+                    <button type="submit" class="submit-btn">Request Consultation</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+<div id="imageModal" class="image-modal">
+    <span class="close-image-modal">&times;</span>
+    <img class="modal-content-img" id="modalImage">
+    <div id="caption" class="modal-caption"></div>
+</div>
+    
+</main>
+
+<%- include('partials/footer') %>
